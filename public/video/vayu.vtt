@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.219
+What if your AI never left your laptop?
+
+00:00:04.000 --> 00:00:05.850
+This is Vayu, my private
+
+00:00:05.870 --> 00:00:08.002
+AI command center for Windows.
+
+00:00:09.000 --> 00:00:11.850
+It runs local models offline, and only
+
+00:00:11.870 --> 00:00:13.841
+goes online when you allow it.
+
+00:00:15.000 --> 00:00:17.410
+Every app action passes a permission check,
+
+00:00:17.430 --> 00:00:19.163
+and gets written to a log.
+
+00:00:19.950 --> 00:00:21.812
+Private by default.

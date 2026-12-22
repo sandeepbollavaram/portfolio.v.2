@@ -1,0 +1,53 @@
+.air {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.me {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: calc(var(--big) * var(--u));
+  aspect-ratio: 3 / 2;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.14s linear, visibility 0s 0.14s;
+  --big: 330;
+}
+
+.me[data-show] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.08s linear;
+}
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .me {
+    --big: 720;
+  }
+}
+
+/* he never hangs quite still */
+@keyframes sway {
+  from {
+    transform: translateY(-1.8%) rotate(-1.6deg);
+  }
+  to {
+    transform: translateY(1.8%) rotate(1.6deg);
+  }
+}
+
+.sway {
+  animation: sway 1.9s ease-in-out infinite alternate;
+}
+
+.me:not([data-show]) .sway {
+  animation-play-state: paused;
+}

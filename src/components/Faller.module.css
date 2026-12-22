@@ -1,0 +1,68 @@
+.box {
+  position: relative;
+}
+
+.air {
+  position: absolute;
+  left: -30%;
+  top: -60%;
+  width: 160%;
+  height: 220%;
+  pointer-events: none;
+}
+
+.turn {
+  position: relative;
+  rotate: var(--turn);
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(-2.4%) rotate(-2deg);
+  }
+  to {
+    transform: translateY(2.4%) rotate(2deg);
+  }
+}
+
+.turn > div {
+  animation: sway 2.1s ease-in-out infinite alternate;
+}
+
+/* In the block "Next project" he falls in from above while the block scrolls into view.
+   The block calls its timeline --next. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sink {
+      from {
+        translate: 0 -125%;
+        rotate: -56deg;
+      }
+      to {
+        translate: none;
+        rotate: none;
+      }
+    }
+    /* on a phone the name fills the width, so he tumbles in from the side and never crosses it */
+    @keyframes sink-aside {
+      from {
+        translate: 118% -24%;
+        rotate: 96deg;
+      }
+      to {
+        translate: none;
+        rotate: none;
+      }
+    }
+    .sink {
+      animation: sink-aside linear both;
+      animation-timeline: --next;
+      animation-range: entry 0% entry 100%;
+    }
+    @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+      .sink {
+        animation-name: sink;
+      }
+    }
+  }
+}

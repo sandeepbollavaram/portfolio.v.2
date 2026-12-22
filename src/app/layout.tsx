@@ -1,81 +1,42 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import PageViewTracker from '@/components/PageViewTracker';
+import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
+import type { ReactNode } from 'react'
+import { Menu } from '@/components/Menu'
+import { Motion } from '@/components/Motion'
+import { me, siteUrl } from '@/data/site'
+import { share } from '@/lib/share'
+import './globals.css'
 
-const SITE_URL = 'https://www.sandeepkumarbollavaram.in';
-const OG_IMAGE = '/images/profile.jpg';
-const DESCRIPTION =
-  'Full-stack, platform and AI engineer — 2,000+ GitHub contributions and 20+ shipped projects spanning Kubernetes operators, LLM infrastructure, agentic developer tooling, offline-first AI, and production web apps. Freelance AI/ML Engineer at Algorithec.';
+const dela = localFont({ src: '../fonts/dela-gothic-one.woff2', weight: '400', variable: '--dela', display: 'swap' })
+const onest = localFont({ src: '../fonts/onest.woff2', weight: '100 900', variable: '--onest', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Sandeep Kumar Bollavaram | AI Systems Engineer',
-  description: DESCRIPTION,
-  keywords: [
-    'Sandeep Kumar Bollavaram',
-    'AI Systems Engineer',
-    'LLM Engineer',
-    'Platform Engineer',
-    'Kubernetes Operator',
-    'MCP',
-    'AI Agents',
-    'Go',
-    'Open Source',
-    'Full Stack Engineer',
-  ],
-  authors: [{ name: 'Sandeep Kumar Bollavaram', url: SITE_URL }],
-  creator: 'Sandeep Kumar Bollavaram',
-  metadataBase: new URL(SITE_URL),
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'Sandeep Kumar Bollavaram | AI Systems Engineer',
-    description: DESCRIPTION,
-    type: 'website',
-    url: SITE_URL,
-    siteName: 'Sandeep Kumar Bollavaram',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Sandeep Kumar Bollavaram — AI Systems Engineer' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Sandeep Kumar Bollavaram | AI Systems Engineer',
-    description: DESCRIPTION,
-    images: [OG_IMAGE],
-  },
-};
+  metadataBase: new URL(siteUrl),
+  title: { default: `${me.name}, AI/ML engineer`, template: `%s | ${me.name}` },
+  description: me.description,
+  alternates: { canonical: './' },
+  openGraph: share('home', 'Sandeep at a floating desk, below the giant word Sandeep'),
+  twitter: { card: 'summary_large_image' },
+}
 
-const PERSON_JSON_LD = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Sandeep Kumar Bollavaram',
-  url: SITE_URL,
-  jobTitle: 'AI Systems Engineer · LLM Engineer · Platform Engineer',
-  description: DESCRIPTION,
-  sameAs: [
-    'https://github.com/sandeepbollavaram',
-    'https://www.linkedin.com/in/sandeepbollavaram',
-  ],
-  knowsAbout: [
-    'Kubernetes Operators',
-    'AI Agent Infrastructure',
-    'Large Language Models',
-    'Platform Engineering',
-    'Full Stack Engineering',
-    'Robotics',
-  ],
-};
+export const viewport: Viewport = { themeColor: '#8ec8ef', width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+// The page is sized by the width of the window without its scroll bar, which CSS alone cannot tell.
+// This runs before anything is drawn, so nothing jumps. It also shows the buttons that only work with JavaScript.
+const measure = `(function(d){d.dataset.js='';function f(){d.style.setProperty('--vw',d.clientWidth+'px')}f();addEventListener('resize',f)})(document.documentElement)`
+
+export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="h-full scroll-smooth" suppressHydrationWarning>
-      <body className="min-h-full antialiased" suppressHydrationWarning>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
-        />
-        <PageViewTracker />
+    <html lang="en" className={`${dela.variable} ${onest.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: measure }} />
+        <a className="skip" href="#main">
+          Skip to the content
+        </a>
+        <Menu />
         {children}
+        <Motion />
       </body>
     </html>
-  );
+  )
 }

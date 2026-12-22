@@ -1,0 +1,103 @@
+/* The coloured block at the end of a page. He falls in from above and ends over the clouds. */
+.next {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  view-timeline: --next block;
+  background: var(--nc);
+  color: #fff;
+}
+
+.next[data-light] {
+  color: var(--ink);
+}
+
+.next :focus-visible {
+  outline-color: currentcolor;
+  box-shadow: none;
+}
+
+.next > :global(.stage) {
+  height: calc(400 * var(--u));
+}
+
+.next :global(.cloud) {
+  z-index: 1;
+}
+
+.next a {
+  position: absolute;
+  z-index: 2;
+  inset: 0 calc((var(--stage) - var(--vw)) / 2);
+  padding: calc(34 * var(--u)) var(--edge);
+}
+
+.next a:focus-visible {
+  outline-offset: -8px;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: max(17px, calc(18 * var(--u)));
+}
+
+.title {
+  display: block;
+  margin-top: calc(6 * var(--u));
+  font-family: var(--dela);
+  font-size: calc(var(--mnt) * var(--u));
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.title > span {
+  display: block;
+  margin-left: calc(var(--lead) * 1em);
+}
+
+.next :global(.letter) {
+  transition: transform 0.45s calc(var(--i) * 22ms) var(--drop);
+}
+
+@media (hover: hover) {
+  .next a:hover :global(.letter) {
+    transform: translateY(-0.09em);
+  }
+}
+
+.faller {
+  position: absolute;
+  z-index: 0;
+  top: calc(188 * var(--u));
+  left: calc(178 * var(--u));
+  width: calc(185 * var(--u));
+}
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .next > :global(.stage) {
+    height: calc(620 * var(--u));
+  }
+
+  .next a {
+    padding: calc(64 * var(--u)) var(--edge);
+  }
+
+  .label {
+    font-size: max(17px, calc(26 * var(--u)));
+  }
+
+  .title {
+    margin-top: calc(10 * var(--u));
+    font-size: calc(var(--nt) * var(--u));
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+  }
+
+  .faller {
+    top: calc(90 * var(--u));
+    left: calc(880 * var(--u));
+    width: calc(480 * var(--u));
+  }
+}

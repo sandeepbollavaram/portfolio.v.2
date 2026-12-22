@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.866
+How does a robot know where the walls are?
+
+00:00:04.000 --> 00:00:05.745
+I built two vehicles that
+
+00:00:05.765 --> 00:00:07.826
+map a room with LiDAR.
+
+00:00:09.000 --> 00:00:11.894
+One pairs a Raspberry Pi with an Arduino
+
+00:00:11.914 --> 00:00:14.695
+Mega. The other thinks on a laptop.
+
+00:00:15.500 --> 00:00:17.991
+Then they drive themselves around the room.
+
+00:00:18.950 --> 00:00:20.791
+Go on. Explore.

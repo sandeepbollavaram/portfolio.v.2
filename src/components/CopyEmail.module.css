@@ -1,0 +1,26 @@
+.copy {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 6px;
+  color: var(--mist);
+  font-size: max(16px, calc(17 * var(--u)));
+  transition: color 0.2s;
+}
+
+.copy:hover {
+  color: #fff;
+}
+
+.copy svg {
+  flex: none;
+}
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .copy {
+    font-size: max(16px, calc(20 * var(--u)));
+  }
+}

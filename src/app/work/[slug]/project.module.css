@@ -1,0 +1,400 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--pale);
+}
+
+.summary {
+  max-width: 30em;
+  font-size: max(18px, calc(21 * var(--v)));
+  line-height: 1.36;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--v));
+  margin-top: calc(22 * var(--v));
+}
+
+/* ---------- the big picture, half in the colour ---------- */
+.show {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(var(--c) calc(110 * var(--u)), transparent 0);
+}
+
+.screen {
+  position: relative;
+  margin-inline: calc(16 * var(--u));
+  overflow: hidden;
+  border-radius: calc(12 * var(--u));
+  background: #0b1017;
+  box-shadow: 0 calc(14 * var(--u)) calc(30 * var(--u)) rgba(13, 26, 46, 0.3);
+}
+
+.screen img {
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.under {
+  position: relative;
+  padding: calc(12 * var(--u)) calc(16 * var(--u)) 0;
+}
+
+.caption {
+  font-size: max(15px, calc(16 * var(--u)));
+  text-wrap: balance;
+}
+
+.caption small {
+  display: block;
+  margin-top: 4px;
+  font-size: max(14px, calc(14 * var(--u)));
+}
+
+.caption a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(18, 26, 36, 0.35);
+}
+
+.caption a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.watch {
+  position: absolute;
+  right: calc(24 * var(--u));
+  bottom: calc(100% + 8 * var(--u));
+  min-height: 44px;
+  padding-inline: 18px;
+  font-size: 16px;
+  box-shadow: 0 6px 16px rgba(13, 26, 46, 0.3);
+}
+
+/* three phones: a row to swipe through on a phone */
+.show[data-phones] {
+  background: linear-gradient(var(--c) calc(256 * var(--u)), transparent 0);
+}
+
+.phones {
+  display: flex;
+  gap: calc(14 * var(--u));
+  margin-inline: calc((var(--stage) - var(--vw)) / 2);
+  padding: 0 var(--edge) calc(34 * var(--u));
+  overflow-x: auto;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.phones li {
+  flex: none;
+  width: calc(236 * var(--u));
+  aspect-ratio: 393 / 852;
+  overflow: hidden;
+  border-radius: calc(30 * var(--u));
+  background: #0b1017;
+  box-shadow: 0 calc(12 * var(--u)) calc(26 * var(--u)) rgba(13, 26, 46, 0.32);
+  scroll-snap-align: start;
+}
+
+.phones img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.show[data-phones] .under {
+  padding-top: 0;
+}
+
+.show[data-phones] .watch {
+  position: static;
+  margin-top: calc(14 * var(--u));
+  box-shadow: none;
+}
+
+/* ---------- he lands on the giant word ---------- */
+.how {
+  position: relative;
+  padding-top: calc(46 * var(--u));
+}
+
+.how :global(.cloud),
+.prints :global(.cloud) {
+  z-index: 0;
+}
+
+/* he is above the word, but comes after it in the page, like on the home page */
+.land {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+
+.pose {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  height: calc(230 * var(--u));
+  margin-left: calc(24 * var(--u));
+}
+
+.how[data-side='right'] .pose {
+  margin: 0 calc(24 * var(--u)) 0 auto;
+}
+
+.pose > :global(.lander) {
+  height: 100%;
+}
+
+.pose > :global(.lander) img {
+  width: auto;
+  height: 100%;
+}
+
+.word {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  margin: calc(-0.143em - 2 * var(--u)) 0 0 calc(16 * var(--u) + var(--lead) * 1em);
+  color: var(--wc);
+  font-size: calc(var(--mwd) * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.word[data-short] {
+  margin-right: calc(16 * var(--u));
+  margin-left: auto;
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  margin: calc(30 * var(--u)) calc(16 * var(--u)) 0;
+  font-size: max(18px, calc(20 * var(--u)));
+  text-wrap: pretty;
+}
+
+/* ---------- two prints ---------- */
+.prints {
+  position: relative;
+}
+
+.prints > :global(.stage) {
+  display: grid;
+  gap: calc(34 * var(--u));
+  padding: calc(48 * var(--u)) 0 calc(78 * var(--u));
+}
+
+.print {
+  --tilt: -2;
+  position: relative;
+  z-index: 1;
+  width: calc(326 * var(--u));
+  margin-left: calc(16 * var(--u));
+  padding: calc(12 * var(--u)) calc(12 * var(--u)) calc(20 * var(--u));
+  background: #fff;
+  box-shadow: 0 calc(12 * var(--u)) calc(28 * var(--u)) rgba(20, 51, 87, 0.22);
+  transform: rotate(calc(var(--tilt) * 1deg));
+}
+
+.print + .print {
+  --tilt: 2;
+  margin-left: calc(48 * var(--u));
+}
+
+.prints[data-side='right'] .print {
+  --tilt: 2;
+}
+
+.prints[data-side='right'] .print + .print {
+  --tilt: -2;
+}
+
+.print > div {
+  overflow: hidden;
+  background: #d5e3ef;
+}
+
+.print img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.print h3 {
+  margin: calc(12 * var(--u)) calc(4 * var(--u)) 0;
+  font-size: max(21px, calc(25 * var(--u)));
+  line-height: 1.1;
+}
+
+.print p {
+  margin: calc(4 * var(--u)) calc(4 * var(--u)) 0;
+  font-size: max(16px, calc(18 * var(--u)));
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+:global([data-motion='on']) .print {
+  transition: transform 1s var(--drop);
+}
+
+:global([data-motion='on']) .print:not([data-in]) {
+  transform: translateY(110px) rotate(calc(var(--tilt) * 4deg));
+}
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .summary {
+    font-size: max(17px, calc(30 * var(--v)));
+  }
+
+  .links {
+    gap: calc(14 * var(--v));
+    margin-top: calc(30 * var(--v));
+  }
+
+  .show {
+    background: linear-gradient(var(--c) calc(451 * var(--u)), transparent 0);
+  }
+
+  .screen {
+    margin-inline: calc(64 * var(--u));
+    border-radius: calc(24 * var(--u));
+    box-shadow: 0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(13, 26, 46, 0.35);
+  }
+
+  .under {
+    padding: calc(24 * var(--u)) calc(64 * var(--u)) 0;
+  }
+
+  .caption {
+    max-width: calc(100% - 260px);
+    font-size: max(15px, calc(20 * var(--u)));
+  }
+
+  .caption small {
+    font-size: max(14px, calc(17 * var(--u)));
+  }
+
+  .watch,
+  .show[data-phones] .watch {
+    position: absolute;
+    right: calc(64 * var(--u));
+    bottom: 100%;
+    min-height: max(46px, calc(58 * var(--u)));
+    margin: 0;
+    padding-inline: max(18px, calc(26 * var(--u)));
+    font-size: max(16px, calc(20 * var(--u)));
+    box-shadow: 0 8px 20px rgba(13, 26, 46, 0.28);
+    translate: 0 50%;
+  }
+
+  .show[data-phones] {
+    background: linear-gradient(var(--c) calc(429 * var(--u)), transparent 0);
+  }
+
+  .phones {
+    justify-content: center;
+    gap: calc(30 * var(--u));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .phones li {
+    width: calc(360 * var(--u));
+    border-radius: calc(44 * var(--u));
+    box-shadow: 0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(13, 26, 46, 0.35);
+  }
+
+  .show[data-phones] .under {
+    padding-top: calc(24 * var(--u));
+  }
+
+  .how {
+    padding-top: calc(144 * var(--u));
+  }
+
+  .pose {
+    height: calc(424 * var(--u));
+    margin-left: calc(130 * var(--u));
+  }
+
+  .how[data-side='right'] .pose {
+    margin-right: calc(120 * var(--u));
+  }
+
+  .word {
+    margin: calc(-0.127em - 6.7 * var(--u)) 0 0 calc(64 * var(--u) + var(--lead) * 1em);
+    font-size: calc(var(--wd) * var(--u));
+  }
+
+  .word[data-short] {
+    margin-right: calc(64 * var(--u));
+  }
+
+  .text {
+    position: absolute;
+    top: calc(60 * var(--u));
+    left: calc(816 * var(--u));
+    width: calc(560 * var(--u));
+    margin: 0;
+    font-size: max(17px, calc(28 * var(--u)));
+  }
+
+  .how[data-side='right'] .text {
+    left: calc(64 * var(--u));
+  }
+
+  .prints > :global(.stage) {
+    display: block;
+    height: calc(1030 * var(--u));
+    padding: 0;
+  }
+
+  .print {
+    --tilt: -3;
+    position: absolute;
+    top: calc(90 * var(--u));
+    left: calc(80 * var(--u));
+    width: calc(740 * var(--u));
+    margin: 0;
+    padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(32 * var(--u));
+    box-shadow: 0 calc(22 * var(--u)) calc(44 * var(--u)) rgba(20, 51, 87, 0.24);
+  }
+
+  .print + .print {
+    --tilt: 3;
+    top: calc(330 * var(--u));
+    left: calc(770 * var(--u));
+    width: calc(600 * var(--u));
+    margin: 0;
+  }
+
+  .prints[data-side='right'] .print {
+    --tilt: 3;
+    left: calc(676 * var(--u));
+  }
+
+  .prints[data-side='right'] .print + .print {
+    --tilt: -3;
+    left: calc(74 * var(--u));
+    width: calc(570 * var(--u));
+  }
+
+  .print h3 {
+    margin: calc(20 * var(--u)) calc(4 * var(--u)) 0;
+    font-size: max(20px, calc(32 * var(--u)));
+    line-height: 1;
+  }
+
+  .print p {
+    margin-top: calc(9 * var(--u));
+    font-size: max(15px, calc(21 * var(--u)));
+  }
+}

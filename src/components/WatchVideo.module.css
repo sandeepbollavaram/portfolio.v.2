@@ -1,0 +1,315 @@
+.open svg {
+  width: 0.8em;
+  height: 0.8em;
+}
+
+.window {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b1017;
+  color: #dbe6f1;
+  overflow: hidden;
+}
+
+.window::backdrop {
+  background: #0b1017;
+}
+
+.window[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  animation: in 0.35s var(--glide);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.window :focus-visible {
+  outline-color: var(--yellow);
+  box-shadow: none;
+}
+
+.head,
+.bar {
+  width: min(100%, calc((100svh - 220px) * 1.7777));
+  min-width: min(100%, 560px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 84px;
+}
+
+.head h2 {
+  color: #fff;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.1;
+}
+
+.close {
+  flex: none;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 4px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 19px;
+}
+
+.stagebox {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.frame {
+  position: relative;
+  width: min(100%, calc((100svh - 220px) * 1.7777));
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  background: #05080c;
+  overflow: hidden;
+}
+
+.frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.big {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 8vw, 104px);
+  height: clamp(64px, 8vw, 104px);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  translate: -50% -50%;
+  transition: transform 0.35s var(--drop);
+}
+
+.big:hover {
+  transform: scale(1.07);
+}
+
+.big svg {
+  width: 36%;
+  height: 36%;
+  translate: 6% 0;
+}
+
+.words {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  width: max-content;
+  max-width: 86%;
+  padding: 0.28em 0.7em 0.34em;
+  border-radius: 0.5em;
+  background: rgba(8, 13, 20, 0.84);
+  color: #fff;
+  font-size: clamp(15px, 1.7vw, 25px);
+  line-height: 1.32;
+  text-align: center;
+  text-wrap: balance;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
+  min-height: 104px;
+  padding-bottom: env(safe-area-inset-bottom);
+  font-size: 17px;
+}
+
+.seek {
+  flex: 1 0 100%;
+  height: 32px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+  --done: 0%;
+}
+
+.seek::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--yellow) 0 0) 0 / var(--done) 100% no-repeat, #2b3846;
+}
+
+.seek::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--yellow) 0 0) 0 / var(--done) 100% no-repeat, #2b3846;
+}
+
+.seek::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--yellow);
+  appearance: none;
+}
+
+.seek::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 48px;
+  min-height: 48px;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.bar button:hover {
+  color: #fff;
+}
+
+.bar svg {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+
+.time {
+  margin-right: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.bad {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 24px;
+  background: #0b1017;
+  text-align: center;
+}
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .frame {
+    border-radius: 24px;
+  }
+}
+
+/* on a phone the words get their own place below the picture */
+@media (max-width: 699px) and (orientation: portrait) {
+  .bar {
+    gap: 0 12px;
+  }
+
+  .long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stagebox {
+    align-content: center;
+  }
+
+  .words {
+    position: static;
+    min-height: 4em;
+    max-width: 100%;
+    margin-top: 16px;
+    padding-inline: 20px;
+    background: none;
+    font-size: 19px;
+    translate: none;
+  }
+}
+
+/* a phone on its side: as much room as possible for the picture */
+@media (max-height: 520px) {
+  .window[open] {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .head {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 14px;
+  }
+
+  .head h2 {
+    display: none;
+  }
+
+  .close {
+    padding: 0 16px;
+    border-radius: 24px;
+    background: rgba(8, 13, 20, 0.7);
+  }
+
+  .frame {
+    width: min(100%, calc((100svh - 56px) * 1.7777));
+  }
+
+  .bar {
+    flex-wrap: nowrap;
+    width: 100%;
+    min-height: 56px;
+  }
+
+  .seek {
+    flex: 1;
+    order: 1;
+  }
+
+  .bar button {
+    order: 2;
+  }
+
+  .bar .toggle {
+    order: 0;
+  }
+
+  .time {
+    order: 0;
+    margin: 0;
+  }
+}

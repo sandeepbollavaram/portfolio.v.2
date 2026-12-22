@@ -1,74 +1,88 @@
-<div align="center">
+# Sandeep Kumar Bollavaram, portfolio
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6366F1,100:06B6D4&height=170&section=header&text=sandeepkumarbollavaram.in&fontSize=34&fontColor=ffffff&fontAlignY=38&desc=Personal%20portfolio%20%E2%80%94%20Next.js%2016%20%C2%B7%20React%2019%20%C2%B7%20Tailwind%204&descAlignY=60&descSize=14&animation=fadeIn" width="100%" />
+One long fall through the sky: out of the desk chair, onto each giant word, past the projects and down to "Let's talk." under a parachute. There are 19 project pages with a video each, a resume that is also a PDF, and a small flying game called Cloud Courier.
 
-<a href="https://www.sandeepkumarbollavaram.in"><img src="https://img.shields.io/badge/Live-sandeepkumarbollavaram.in-6366F1?style=for-the-badge&logo=vercel&logoColor=white" /></a>
-<img src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
-<img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-<img src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-<img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" />
+Built with Next.js 16, React 19 and TypeScript. The movement, the wind and the game are plain CSS, JavaScript and canvas, so visitors download no animation library. A speaker button turns on music and sounds; nothing of that is loaded before.
 
-</div>
-
-The portfolio of **Sandeep Kumar Bollavaram**: full-stack, platform and AI engineer. It shows featured projects, experience, skills, live GitHub activity, and a downloadable resume.
-
-## ✨ Features
-
-| | |
-|:--|:--|
-| 🎯 **Curated + live projects** | Hand-written project entries in `src/lib/projects.ts`, merged at runtime with public repos from the GitHub API |
-| 📊 **GitHub activity** | Contribution and repo stats served from a cached `/api/github` route (1h revalidate) |
-| 👀 **Visitor analytics** | Page-view tracking, a live visitor count and opt-in email capture, stored in Supabase |
-| 🛡️ **Admin dashboard** | `/admin` page behind Supabase Auth, listing visitor emails, contact and hire requests |
-| 📄 **Resume** | `public/Sandeep_Kumar_Bollavaram_Resume.pdf`, linked from the hero, about, experience and footer |
-| 🔍 **SEO** | OpenGraph/Twitter metadata and Person JSON-LD in `src/app/layout.tsx` |
-
-## 🗺️ Pages
-
-| Route | Purpose |
-|:--|:--|
-| `/` | Hero, snapshot, featured projects, focus areas, skills, GitHub activity, experience, about, education, contact |
-| `/projects` | Every project with category filters and a detail modal |
-| `/hire` · `/contact` | Hire and contact forms |
-| `/startup` | Flexdee Technologies |
-| `/admin` | Private dashboard |
-
-## 🧱 Project structure
-
-```
-src/
-├── app/            # routes, API handlers, layout + global styles
-├── components/     # page sections (Hero, Experience, Education, …)
-└── lib/
-    ├── projects.ts # curated project data, featured order
-    ├── skills.ts   # skill groups, snapshot, tech stack
-    ├── github.ts   # GitHub API fetch + merge with curated projects
-    └── supabase.ts # Supabase client
-public/
-├── images/profile.jpg
-└── Sandeep_Kumar_Bollavaram_Resume.pdf
-```
-
-## ✏️ Updating content
-
-- **Projects:** edit `src/lib/projects.ts`. Set `featuredHome: true` and `order` (1–6) to put a project on the homepage grid.
-- **Skills:** edit `src/lib/skills.ts`.
-- **Experience / education:** edit the arrays at the top of `src/components/Experience.tsx` and `src/components/Education.tsx`.
-- **Resume:** replace `public/Sandeep_Kumar_Bollavaram_Resume.pdf` and keep the same file name.
-
-## 🚀 Running locally
+## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
-npm run lint
+npm run dev
 ```
 
-Visitor tracking and the admin dashboard need `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`. Without them the site still runs and skips those features.
+Then open http://localhost:3000. For the finished version, which is much faster:
 
-<div align="center">
+```bash
+npm run build
+npm start
+```
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06B6D4,100:6366F1&height=90&section=footer" width="100%" />
+## Change something
 
-</div>
+| What | Where |
+|---|---|
+| Name, links, about text, experience, certificates | `src/data/site.ts` |
+| Projects: texts, colours, links, picture descriptions | `src/data/projects.ts` |
+| Resume | `src/data/resume.ts`, then print the PDF again (see below) |
+| Colours and sizes of the whole site | the top of `src/app/globals.css` |
+| Pictures | `assets/`, then `npm run images` |
+| Music and sounds | `scripts/sounds.mjs`, then `npm run sounds` (see below) |
+
+Some files are made by a script. Build and start the site before the last two:
+
+| Command | Makes |
+|---|---|
+| `npm run images` | all pictures in `public/img`, in several sizes |
+| `npm run videos` | the project videos in `public/video`, from `../videos` (needs ffmpeg) |
+| `npm run sounds` | the music and the short sounds in `public/sound`, from `assets/sound` (needs ffmpeg). With `-- --make <name>` it first asks ElevenLabs for a new one, which costs credits and needs `ELEVENLABS_API_KEY` |
+| `npm run icons` | the browser and phone icons, from `src/app/icon.svg` |
+| `npm run resume` | the resume PDF, printed from the resume page |
+| `npm run share` | the pictures that show when a page is shared |
+
+## Add a project
+
+1. Put three pictures in `assets/screens`: `<name>-main`, `<name>-a` and `<name>-b`. Put the first picture of the video in `assets/posters/<name>`.
+2. Put the video and its captions in `../videos/<name>/`, as `brag.mp4` and `captions.vtt`.
+3. Run `npm run images` and `npm run videos`.
+4. Copy one block in `src/data/projects.ts` and change it. The project page, the list on the home page, the "Next project" links and the sitemap follow by themselves. The six large prints on the home page are chosen in `featured`, at the end of that file.
+5. Build, start, and run `npm run share`.
+
+## How it works
+
+- `src/components/Fall.tsx` is the fall on the home page. The page holds markers, and the figure moves between them. The place depends only on how far you have scrolled, so scrolling back plays it backwards.
+- There is only one of him. A desk waits empty on every word (`Him.tsx`: the furniture alone, and the same picture with him in it). Where the falling figure arrives, the second picture takes over. On all other pages `src/lib/places.ts` does the same with the places on that page. A new pose needs two pictures in `assets/people`, `<name>` and `<name>-empty`, and the place of the figure in `src/lib/seats.ts`.
+- `src/lib/sound.ts` is the switch for the sound, and `player.ts` plays it. The wind is made in the browser, so it follows the scrolling.
+- `src/lib/wind.ts` draws the air that rushes past. It gets faster and stronger with the scrolling.
+- `src/lib/courier.ts` holds the rules of the game, `courier-draw.ts` draws it, and `src/components/Courier.tsx` is the page around it.
+- `src/components/Motion.tsx` lets things appear as they come into view.
+- Visitors who ask for less movement get a still page, and a calm version of the game with two choices. The pages can be read without JavaScript too.
+
+## Test
+
+```bash
+npm run build
+npm test
+```
+
+This opens the site in Chrome and takes about two minutes. It checks every page, link, picture and video, 16 window sizes, the menu, the sound, the keyboard, screen reader rules, that he is never in two places at once, and a whole flight in the game. `npm test links access` runs only those parts, and `npm test outside` also opens the links that leave the site.
+
+## Put it online
+
+The site lives at www.sandeepkumarbollavaram.in, in the Vercel project `portfolio-v-2`. That project follows this repository: every push to `master` is built and published by itself, and a push to any other branch makes a preview that only the owner can open. So build and test first, then:
+
+```bash
+git add -A
+git commit -m "What changed"
+git push
+```
+
+If something is wrong with a new version, `vercel rollback` brings the one before it back. The site from before 22 December 2026 is still in the history of this repository.
+
+Private keys belong in `.env.local`. Git and Vercel both ignore that file. For another address, set `NEXT_PUBLIC_SITE_URL`.
+
+## Credits
+
+- Fonts: Dela Gothic One and Onest, both under the SIL Open Font License (`src/fonts`).
+- Music and sounds: made with ElevenLabs.
+- Pistol photo on the Weapon Detection page: `weapon-detection-f1lih` on Roboflow Universe, CC BY 4.0.

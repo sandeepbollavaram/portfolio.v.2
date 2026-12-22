@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.785
+Break a real factory, and it costs you.
+
+00:00:04.000 --> 00:00:06.200
+So I built a simulated one.
+
+00:00:07.500 --> 00:00:09.907
+Ten machines and three hundred sensors
+
+00:00:09.927 --> 00:00:12.220
+stream data as it runs.
+
+00:00:13.000 --> 00:00:15.082
+I can test fault detection and
+
+00:00:15.102 --> 00:00:17.790
+recovery, without stopping anything real.
+
+00:00:18.950 --> 00:00:20.419
+Predict it first.

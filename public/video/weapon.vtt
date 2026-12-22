@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.121
+A camera records trouble.
+
+00:00:02.141 --> 00:00:03.401
+It doesn't warn you.
+
+00:00:04.500 --> 00:00:08.330
+I built one that does, with YOLO and OpenCV.
+
+00:00:09.500 --> 00:00:12.286
+It checks the footage frame by frame, and
+
+00:00:12.306 --> 00:00:14.899
+sends an alert when it spots a weapon.
+
+00:00:16.000 --> 00:00:17.420
+The dashboard keeps the live
+
+00:00:17.440 --> 00:00:19.431
+feed and past alerts together.
+
+00:00:20.450 --> 00:00:22.484
+Seen, saved, sent.

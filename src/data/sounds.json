@@ -1,0 +1,24 @@
+{
+  "music": {
+    "file": "music-298eeb0b.mp3",
+    "loop": 60
+  },
+  "land": {
+    "file": "land-6eb9d51f.mp3"
+  },
+  "chair": {
+    "file": "chair-91a8cc34.mp3"
+  },
+  "chute": {
+    "file": "chute-935c53de.mp3"
+  },
+  "paper": {
+    "file": "paper-5f4726b1.mp3"
+  },
+  "letter": {
+    "file": "letter-68cbadc3.mp3"
+  },
+  "home": {
+    "file": "home-d032e410.mp3"
+  }
+}

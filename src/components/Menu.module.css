@@ -1,0 +1,424 @@
+/* only with JavaScript there is something to hear */
+:global(html:not([data-js])) .live {
+  display: none;
+}
+
+/* ---------- computer: words at the top, icons on the left ---------- */
+.bar {
+  display: none;
+}
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .bar {
+    display: block;
+    position: absolute;
+    z-index: 50;
+    inset: 0 0 auto;
+    height: 0;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .bar[data-live] {
+    position: fixed;
+  }
+
+  .back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 29px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 8px 24px rgba(20, 51, 87, 0.16);
+    backdrop-filter: blur(10px);
+  }
+
+  .list {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 46px;
+    height: 46px;
+  }
+
+  .item a,
+  .item button {
+    position: absolute;
+    inset: 0;
+    border-radius: 23px;
+  }
+
+  .word,
+  .icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    white-space: nowrap;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: background-color 0.18s;
+  }
+
+  .tip {
+    position: absolute;
+    top: 50%;
+    left: 56px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: var(--ink);
+    color: #fff;
+    line-height: 23px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-8px, -50%);
+    transition: opacity 0.16s, transform 0.25s var(--drop), visibility 0s 0.16s;
+    pointer-events: none;
+  }
+
+  /* before JavaScript runs, and without it */
+  .bar:not([data-live]) .back {
+    display: none;
+  }
+
+  .bar:not([data-live]) .list {
+    display: flex;
+    top: 28px;
+    left: 50%;
+    width: max-content;
+    padding: 0 4px;
+    border-radius: 29px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 8px 24px rgba(20, 51, 87, 0.16);
+    transform: translateX(-50%);
+  }
+
+  .bar:not([data-live]) .item {
+    position: relative;
+    width: auto;
+    height: 58px;
+  }
+
+  .bar:not([data-live]) .item a {
+    position: static;
+    display: block;
+    padding: 0 16px;
+    line-height: 58px;
+  }
+
+  .bar:not([data-live]) .word {
+    position: static;
+    translate: none;
+  }
+
+  /* pages other than the home page start with the icons */
+  .bar[data-dock]:not([data-live]) .list {
+    display: block;
+    top: 20px;
+    left: 10px;
+    width: 46px;
+    padding: 2px 0;
+    border-radius: 23px;
+    transform: none;
+  }
+
+  .bar[data-dock]:not([data-live]) .item {
+    width: 46px;
+    height: 46px;
+  }
+
+  .bar[data-dock]:not([data-live]) .item a {
+    position: absolute;
+    padding: 0;
+  }
+
+  .bar[data-dock]:not([data-live]) .word {
+    position: absolute;
+    translate: -50% -50%;
+    opacity: 0;
+  }
+
+  .bar[data-dock]:not([data-live]) .icon {
+    opacity: 1;
+  }
+
+  .item a:hover .word {
+    color: var(--ink-2);
+  }
+
+  .item a[aria-current] .icon {
+    background: rgba(245, 197, 24, 0.42);
+  }
+
+  .item button[aria-pressed='true'] .icon {
+    background: rgba(245, 197, 24, 0.42);
+  }
+
+  .item a:focus-visible .icon,
+  .item button:focus-visible .icon {
+    background: var(--yellow);
+  }
+
+  /* under the menu at the top, where there may be no room on the right */
+  .bar:not([data-icons]) .live .tip {
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    transform: translate(0, -8px);
+  }
+
+  .bar[data-icons] .item :focus-visible + .tip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+    transition: opacity 0.16s, transform 0.25s var(--drop);
+  }
+
+  .bar:not([data-icons]) .live :focus-visible + .tip {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.16s, transform 0.25s var(--drop);
+  }
+
+  /* only for a mouse: after a tap the label would stay */
+  @media (hover: hover) {
+    .item a:hover .icon,
+    .item button:hover .icon {
+      background: var(--yellow);
+    }
+
+    .bar[data-icons] .item :hover + .tip {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(0, -50%);
+      transition: opacity 0.16s, transform 0.25s var(--drop);
+    }
+
+    .bar:not([data-icons]) .live :hover + .tip {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.16s, transform 0.25s var(--drop);
+    }
+  }
+
+  /* before JavaScript runs the speaker is there already, so the bar does not change its size */
+  .bar:not([data-live]) .item.live {
+    width: 46px;
+  }
+
+  .bar:not([data-live]) .item.live .icon {
+    opacity: 1;
+  }
+}
+
+/* ---------- phone: one button and a page ---------- */
+.open {
+  position: absolute;
+  z-index: 50;
+  top: 20px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 50px;
+  border-radius: 25px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.open[data-state] {
+  position: fixed;
+  transition: transform 0.35s var(--glide);
+}
+
+.speaker {
+  position: absolute;
+  z-index: 50;
+  top: 20px;
+  right: 116px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.speaker[aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.speaker[data-state] {
+  position: fixed;
+  transition: transform 0.35s var(--glide);
+}
+
+.speaker[data-state='away'] {
+  transform: translateY(-90px);
+}
+
+.speaker[data-state='round'],
+.speaker[data-state='away'] {
+  top: 16px;
+  right: auto;
+  left: 70px;
+}
+
+.open .lines {
+  display: none;
+}
+
+.open[data-state='away'] {
+  transform: translateY(-90px);
+}
+
+.open[data-state='round'],
+.open[data-state='away'] {
+  top: 16px;
+  right: auto;
+  left: 12px;
+  width: 50px;
+}
+
+.open[data-state='round'] .lines,
+.open[data-state='away'] .lines {
+  display: block;
+}
+
+.open[data-state='round'] .say,
+.open[data-state='away'] .say {
+  position: absolute;
+  opacity: 0;
+}
+
+.page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.page::backdrop {
+  background: var(--yellow);
+}
+
+.inside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 96px calc(20 * var(--u)) 0;
+  overflow: hidden;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  height: 50px;
+  padding: 0 22px;
+  border-radius: 25px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.inside li a {
+  display: block;
+  padding: min(1.05svh, 10px) 0;
+  font-family: var(--dela);
+  font-size: min(calc(48 * var(--u)), 7.4svh);
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.guy {
+  position: relative;
+  flex: 1 0 min(200px, 26svh);
+  margin-top: 8px;
+}
+
+.guy > div:first-child {
+  position: absolute;
+  right: -8%;
+  bottom: -6%;
+  width: min(88%, 40svh);
+  rotate: 14deg;
+}
+
+.guy > div:last-child {
+  position: absolute;
+  left: -30%;
+  bottom: -26%;
+  width: 110%;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+
+@keyframes tumble {
+  from {
+    transform: translateY(-70svh) rotate(-70deg);
+  }
+}
+
+.page[open] li {
+  animation: arrive 0.45s calc(var(--i) * 45ms) var(--glide) both;
+}
+
+.page[open] .guy > div:first-child {
+  animation: tumble 0.95s 0.1s var(--glide) both;
+}
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .open,
+  .speaker,
+  .page {
+    display: none;
+  }
+}
+
+@media print {
+  .bar,
+  .speaker,
+  .open {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.068
+I wanted an assistant that
+
+00:00:02.088 --> 00:00:04.176
+works with the internet off.
+
+00:00:05.000 --> 00:00:07.237
+ALOS listens, talks back, and
+
+00:00:07.257 --> 00:00:08.937
+runs on a local model.
+
+00:00:10.000 --> 00:00:12.152
+Ask it something, and it answers
+
+00:00:12.172 --> 00:00:13.992
+right there on the laptop.
+
+00:00:15.000 --> 00:00:17.226
+Through an ESP32, it
+
+00:00:17.246 --> 00:00:19.732
+can reach real lights and fans.
+
+00:00:20.450 --> 00:00:22.044
+Just say it out loud.

@@ -1,0 +1,10 @@
+# not needed to build the site, or private
+.env*
+.next
+node_modules
+.git
+assets
+scripts
+test-results
+README.md
+*.tsbuildinfo

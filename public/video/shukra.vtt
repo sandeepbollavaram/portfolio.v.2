@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.899
+Kubernetes usually wants a pile of YAML.
+
+00:00:05.000 --> 00:00:06.875
+Shukra wants one file.
+
+00:00:08.500 --> 00:00:10.709
+Describe your app once, and it
+
+00:00:10.729 --> 00:00:13.324
+creates every resource the app needs.
+
+00:00:14.500 --> 00:00:15.583
+Change the file, and
+
+00:00:15.603 --> 00:00:17.595
+Shukra updates the rest.
+
+00:00:18.450 --> 00:00:21.138
+One file. That's the whole idea.

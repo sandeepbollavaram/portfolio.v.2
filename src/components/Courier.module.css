@@ -1,0 +1,297 @@
+/* One screen: the sky is CSS, everything that moves is drawn on the canvas, the words are normal text on top.
+   --v is one pixel of the design, but smaller in a low window, so that everything fits. */
+.game {
+  --v: min(var(--u), 100svh / 844);
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  background: linear-gradient(#8ec8ef, #d5eaf8 60%, #f3f8fb);
+  color: var(--ink);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dusk,
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dusk {
+  background: linear-gradient(#7fb0ea, #b4b8ea 26%, #f3c3cd 48%, #ffd6ac 68%, #ffe9cb);
+  opacity: 0;
+}
+
+.game[data-stage='fly'] .sky {
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* ---------- the top row ---------- */
+.head {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: calc(16 * var(--v)) max(var(--edge), env(safe-area-inset-right)) 0 max(var(--edge), env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.head > * {
+  pointer-events: auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 48px;
+  font-weight: 600;
+  font-size: max(17px, calc(18 * var(--v)));
+}
+
+.back svg {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform 0.35s var(--drop);
+}
+
+.back:hover svg {
+  transform: translateX(-5px);
+}
+
+.name {
+  font-size: calc(24 * var(--v));
+  line-height: 1.2;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score p {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.86);
+  font-weight: 600;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score b {
+  min-width: 1.2em;
+  margin-left: 0.2em;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* how far it still is */
+.way {
+  position: absolute;
+  right: 18px;
+  bottom: 5px;
+  left: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(18, 26, 36, 0.14);
+  overflow: hidden;
+}
+
+.way span {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.pause:hover {
+  background: var(--yellow);
+}
+
+/* ---------- the words ---------- */
+@keyframes say {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+.say {
+  position: absolute;
+  right: max(var(--edge), env(safe-area-inset-right));
+  bottom: max(calc(14 * var(--v)), env(safe-area-inset-bottom));
+  left: max(var(--edge), env(safe-area-inset-left));
+  min-height: calc(274 * var(--v));
+  animation: say 0.45s var(--glide);
+}
+
+.say[hidden] {
+  display: none;
+}
+
+.say[data-hint] {
+  pointer-events: none;
+}
+
+.say h2 {
+  margin-left: -0.02em;
+  font-size: calc(36 * var(--v));
+  line-height: 1.12;
+}
+
+.say h2:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.say p {
+  max-width: 31em;
+  margin-top: calc(8 * var(--v));
+  color: var(--ink-2);
+  font-size: max(16px, calc(19 * var(--v)));
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--v));
+  margin-top: calc(22 * var(--v));
+}
+
+.button {
+  min-height: max(48px, calc(60 * var(--v)));
+  border: 3px solid var(--ink);
+}
+
+.button:global(.gold) {
+  min-width: calc(108 * var(--v));
+}
+
+.touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch {
+    display: inline;
+  }
+  .mouse {
+    display: none;
+  }
+}
+
+.other {
+  position: absolute;
+  top: calc(82 * var(--v) + 14px);
+  right: max(var(--edge), env(safe-area-inset-right));
+  min-height: 48px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 17px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+}
+
+.none {
+  position: absolute;
+  top: 40%;
+  left: var(--edge);
+  font-weight: 600;
+  font-size: 22px;
+}
+
+@media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
+  .game {
+    --v: min(var(--u), 100svh / 900);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: calc(32 * var(--v));
+  }
+
+  .back {
+    font-size: max(17px, calc(21 * var(--v)));
+  }
+
+  .name {
+    font-size: max(18px, calc(28 * var(--v)));
+  }
+
+  .say {
+    bottom: max(calc(30 * var(--v)), env(safe-area-inset-bottom));
+    min-height: calc(254 * var(--v));
+  }
+
+  .say h2 {
+    font-size: calc(72 * var(--v));
+    line-height: 1.1;
+  }
+
+  .say p {
+    max-width: none;
+    margin-top: calc(12 * var(--v));
+    font-size: max(16px, calc(26 * var(--v)));
+    line-height: 1.32;
+  }
+
+  /* one line for each sentence */
+  .second {
+    display: block;
+  }
+
+  .buttons {
+    margin-top: calc(22 * var(--v));
+    gap: calc(16 * var(--v));
+  }
+
+  .button {
+    min-height: max(46px, calc(72 * var(--v)));
+    padding: 0 max(20px, calc(32 * var(--v)));
+    font-size: max(16px, calc(21 * var(--v)));
+  }
+
+  .button:global(.gold) {
+    min-width: calc(150 * var(--v));
+  }
+
+  .other {
+    top: auto;
+    bottom: max(calc(30 * var(--v)), env(safe-area-inset-bottom));
+  }
+}
+
+/* a phone on its side: the short hints move down, away from the strip */
+@media (max-height: 520px) and (min-width: 700px) {
+  .say[data-hint] {
+    min-height: 0;
+  }
+}
