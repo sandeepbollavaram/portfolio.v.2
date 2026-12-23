@@ -26,7 +26,8 @@ export const resume = {
       dates: 'May 2026 to present',
       lines: [
         'Leads a 16-member core team.',
-        'Ran YUKTI ’26, a campus round of IIT Bombay’s National Entrepreneurship Challenge, with 15 teams.',
+        'Led the team to the finals of the National Entrepreneurship Challenge 2026 by E-Cell IIT Bombay: All-India rank 121 of more than 1,600 teams.',
+        'Ran three events: YUKTI ’26 with 15 teams, APEX with 215 students signed up, and Illuminate, an IIT Bombay workshop, with 74 participants.',
         'Designed, built and maintains the E-Cell website.',
       ],
     },
@@ -59,6 +60,7 @@ export const resume = {
   ],
   awards: [
     { name: 'First place, Apogee 2026', line: 'Neuromorphic Computing paper' },
+    { name: 'All-India rank 121, NEC 2026', line: 'National Entrepreneurship Challenge, IIT Bombay' },
     { name: 'AWS AI Practitioner Challenge', line: 'Udacity course, April 2026' },
     { name: '48 learning badges', line: 'Microsoft Learn' },
   ],

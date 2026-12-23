@@ -77,7 +77,7 @@ export const ledges: { word: string; text: string; pose: Pose; press: number; al
 export const experience = [
   { role: ['AI/ML Engineer'], place: 'Algorithec', dates: 'June 2026 to present', line: 'Helped build an AI commerce decision engine that connects to ONDC.' },
   { role: ['Software Engineer'], place: 'Flexdee Technologies', dates: 'January 2025 to present', line: 'Worked on the company website and email ecosystem.' },
-  { role: ['President, E-Cell'], place: 'E-Cell SCSVMV', dates: 'Since May 2026', line: 'Ran YUKTI ’26 with 15 teams.' },
+  { role: ['President, E-Cell'], place: 'E-Cell SCSVMV', dates: 'Since May 2026', line: 'All-India rank 121 at NEC 2026, out of more than 1,600 teams. Ran YUKTI ’26, APEX and Illuminate.' },
   { role: ['B.Tech, Computer', 'Science'], place: 'SCSVMV University', dates: '2024 to 2028', line: 'First place in Neuromorphic Computing at Apogee 2026.' },
 ]
 

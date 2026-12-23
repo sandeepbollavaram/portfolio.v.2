@@ -412,7 +412,7 @@ export const projects: Project[] = [
     alt: 'The E-Cell SCSVMV home page: “Build what comes next.” over an aerial photo of the campus.',
     word: 'Build',
     wordColor: '#b86f00',
-    how: 'Events, results and student publications live in one place. We ran YUKTI ’26 with 15 teams, and the top three go on to Eureka! at IIT Bombay.',
+    how: 'Events, results and student publications live in one place. We ran YUKTI ’26 with 15 teams, APEX with 215 students signed up and Illuminate with 74 participants, and reached All-India rank 121 at NEC 2026.',
     top: 'sem',
     pose: 'ai',
     side: 'left',
