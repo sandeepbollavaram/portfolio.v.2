@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:01.990
+This is Shukra.
+
+00:00:02.010 --> 00:00:04.310
+I built it because running one small app
+
+00:00:04.330 --> 00:00:05.990
+on Kubernetes means writing
+
+00:00:06.010 --> 00:00:08.310
+a whole pile of files.
+
+00:00:08.330 --> 00:00:10.790
+One for the app, one for its address,
+
+00:00:10.810 --> 00:00:11.990
+one for the settings,
+
+00:00:12.010 --> 00:00:14.910
+one for scaling, and so on.
+
+00:00:14.930 --> 00:00:17.390
+With Shukra, I write one.
+
+00:00:17.410 --> 00:00:19.070
+Say I have a little shop.
+
+00:00:19.090 --> 00:00:21.790
+This is the image, how many copies I want,
+
+00:00:21.810 --> 00:00:24.310
+and how much memory each one gets.
+
+00:00:24.330 --> 00:00:26.170
+Now I apply it.
+
+00:00:28.050 --> 00:00:29.710
+And here's what I got back.
+
+00:00:29.730 --> 00:00:31.630
+A deployment, a service,
+
+00:00:31.650 --> 00:00:33.950
+a config map, and two pods.
+
+00:00:33.970 --> 00:00:36.510
+I didn't write any of those.
+
+00:00:36.530 --> 00:00:38.190
+Okay, let me break it.
+
+00:00:38.210 --> 00:00:40.490
+I'll delete the whole deployment.
+
+00:00:42.570 --> 00:00:43.430
+And look.
+
+00:00:43.450 --> 00:00:45.910
+Two new pods are already starting.
+
+00:00:45.930 --> 00:00:47.970
+Nobody told it to do that.
+
+00:00:48.350 --> 00:00:50.010
+So what's going on here?
+
+00:00:50.030 --> 00:00:52.650
+Kubernetes lets you teach it new words.
+
+00:00:52.670 --> 00:00:55.230
+Mine is called AppEnvironment.
+
+00:00:55.250 --> 00:00:56.630
+When I save that file,
+
+00:00:56.650 --> 00:00:58.430
+a webhook checks it first,
+
+00:00:58.450 --> 00:01:00.770
+so a broken file never gets in.
+
+00:01:00.790 --> 00:01:02.690
+Then the controller takes over.
+
+00:01:02.710 --> 00:01:04.610
+That's the part I wrote in Go.
+
+00:01:04.630 --> 00:01:05.970
+It compares what I asked
+
+00:01:05.990 --> 00:01:08.030
+for with what's really running.
+
+00:01:08.754 --> 00:01:11.134
+If something is missing, it builds it.
+
+00:01:11.154 --> 00:01:12.734
+Then it checks again.
+
+00:01:12.754 --> 00:01:14.574
+That loop never stops,
+
+00:01:14.594 --> 00:01:16.794
+and that's why my shop came back.
+
+00:01:17.174 --> 00:01:19.154
+There's also a small web console,
+
+00:01:19.174 --> 00:01:21.674
+with the health of every environment.
+
+00:01:21.694 --> 00:01:23.754
+It's open source, so go try it,
+
+00:01:23.774 --> 00:01:25.704
+and tell me what breaks.

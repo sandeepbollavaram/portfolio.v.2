@@ -20,6 +20,7 @@ const settings = {
   clouds: { widths: [500, 1000, 1500], big: { bank: [1400, 2800] }, avif: 48, webp: 74, prefix: 'cloud-' },
   screens: { widths: [480, 800, 1200, 1700], avif: 56, webp: 80, prefix: '' },
   posters: { widths: [640, 1280], avif: 50, webp: 76, prefix: 'poster-' },
+  films: { widths: [480, 800, 1200, 1800], avif: 52, webp: 78, prefix: 'film-' },
 }
 
 // The code depends on the picture and on the settings above.

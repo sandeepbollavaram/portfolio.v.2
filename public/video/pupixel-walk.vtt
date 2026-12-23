@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.550
+This is Pupixel,
+
+00:00:02.570 --> 00:00:05.190
+a small dog that lives in Chrome.
+
+00:00:05.210 --> 00:00:07.910
+Here it's on my own website.
+
+00:00:07.930 --> 00:00:09.670
+It follows the cursor.
+
+00:00:09.690 --> 00:00:14.010
+Nearby it walks, and if I'm far away it runs.
+
+00:00:14.490 --> 00:00:16.150
+A click is a pat.
+
+00:00:16.170 --> 00:00:18.850
+And with a right click I can tell it to sit.
+
+00:00:19.730 --> 00:00:20.990
+There's a ball too.
+
+00:00:21.010 --> 00:00:23.610
+I throw it, and the dog brings it back.
+
+00:00:26.616 --> 00:00:28.436
+Running costs energy.
+
+00:00:28.456 --> 00:00:30.236
+At twenty percent it goes home
+
+00:00:30.256 --> 00:00:32.416
+on its own, sleeps,
+
+00:00:36.496 --> 00:00:37.936
+and comes out again.
+
+00:00:38.916 --> 00:00:41.136
+The page below still works.
+
+00:00:41.156 --> 00:00:43.216
+The dog is on a see-through layer,
+
+00:00:43.236 --> 00:00:44.656
+and that only takes a click
+
+00:00:44.676 --> 00:00:46.096
+when it lands on the dog,
+
+00:00:46.116 --> 00:00:48.236
+the ball or the house.
+
+00:00:49.016 --> 00:00:51.836
+What it does next is a small state machine,
+
+00:00:51.856 --> 00:00:54.356
+so it can't be asleep and chase a ball.
+
+00:00:54.376 --> 00:00:58.336
+138 tests check rules like that.
+
+00:00:59.016 --> 00:01:01.196
+And the dog isn't an image file.
+
+00:01:01.216 --> 00:01:03.976
+Every frame is drawn in code.
+
+00:01:04.456 --> 00:01:07.226
+If it gets too much, there's a switch.

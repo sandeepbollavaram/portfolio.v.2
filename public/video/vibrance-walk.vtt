@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.310
+This is Vibrance,
+
+00:00:02.330 --> 00:00:05.030
+a photo editor I wrote for the desktop.
+
+00:00:05.050 --> 00:00:08.290
+The photo is our campus, from above.
+
+00:00:08.310 --> 00:00:11.090
+A bit more contrast, a bit more color.
+
+00:00:11.110 --> 00:00:13.950
+I let go, and the picture follows.
+
+00:00:14.630 --> 00:00:16.530
+Here's before and after.
+
+00:00:16.550 --> 00:00:18.510
+I can pull the line across.
+
+00:00:19.090 --> 00:00:21.710
+The unusual part is the compressor.
+
+00:00:21.730 --> 00:00:23.310
+I don't choose a quality.
+
+00:00:23.330 --> 00:00:25.630
+I say how big the file may be.
+
+00:00:25.650 --> 00:00:27.290
+Three hundred kilobytes.
+
+00:00:28.270 --> 00:00:30.730
+It guesses a quality, looks at the size,
+
+00:00:30.750 --> 00:00:32.250
+and halves the range.
+
+00:00:32.270 --> 00:00:35.270
+A few tries, and it lands just under.
+
+00:00:36.750 --> 00:00:39.210
+A whole folder works the same way.
+
+00:00:39.230 --> 00:00:42.050
+Twelve pictures, and the window stays usable,
+
+00:00:42.070 --> 00:00:44.550
+because the work runs on its own thread.
+
+00:00:45.930 --> 00:00:47.510
+Nothing gets overwritten.
+
+00:00:47.530 --> 00:00:50.210
+The new files go into their own folder.
+
+00:00:50.790 --> 00:00:52.370
+And the picture code knows nothing
+
+00:00:52.390 --> 00:00:54.210
+about windows and buttons.
+
+00:00:54.230 --> 00:00:56.650
+It's plain Python with OpenCV,
+
+00:00:56.670 --> 00:00:58.350
+so I can test it alone.
+
+00:00:59.330 --> 00:01:02.300
+It's free, and the code is open.

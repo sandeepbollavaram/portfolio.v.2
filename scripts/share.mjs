@@ -1,6 +1,6 @@
 // Makes the pictures that show up when a page is shared, 1200 x 630 each: public/og/<name>.jpg
 // Start the site first (npm run build, npm start), then: npm run share
-// Another address: SITE=http://localhost:4000 npm run share
+// Another address: SITE=http://localhost:4000 npm run share    only a few projects: npm run share -- vayu alos
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -75,7 +75,8 @@ const view = async (name, path, change, css = '') => {
 
 try {
   const sizes = {}
-  const list = [...projects]
+  const only = process.argv.slice(2)
+  const list = projects.filter((p) => !only.length || only.includes(p.slug))
   const work = async () => {
     const page = await context.newPage()
     await page.goto(`${site}/robots.txt`)
@@ -112,7 +113,7 @@ try {
       'header { display: none !important }',
     )
   }
-  await Promise.all([work(), work(), pages()])
+  await Promise.all([work(), work(), only.length ? undefined : pages()])
   console.log(Object.entries(sizes).map(([name, size]) => `${name} ${size} KB`).join(', '))
 } finally {
   await browser.close()

@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.430
+In a lot of classrooms,
+
+00:00:02.450 --> 00:00:03.910
+attendance still means reading
+
+00:00:03.930 --> 00:00:05.990
+out every single name.
+
+00:00:06.010 --> 00:00:08.830
+Every hour, every day.
+
+00:00:08.850 --> 00:00:11.470
+So I built this portal for my university.
+
+00:00:11.490 --> 00:00:13.350
+The names on the screen are made up,
+
+00:00:13.370 --> 00:00:16.030
+but the app is the real one.
+
+00:00:16.050 --> 00:00:19.150
+Say I'm a professor, and class just started.
+
+00:00:19.170 --> 00:00:20.270
+It knows the timetable,
+
+00:00:20.290 --> 00:00:23.190
+so the subject is already filled in.
+
+00:00:23.210 --> 00:00:24.990
+Everybody starts as present.
+
+00:00:25.010 --> 00:00:27.810
+I only switch off the ones who aren't here.
+
+00:00:28.626 --> 00:00:30.726
+Then I sign, right on the screen,
+
+00:00:30.746 --> 00:00:32.346
+and it's saved.
+
+00:00:33.826 --> 00:00:35.766
+Or I do it with a QR code.
+
+00:00:35.786 --> 00:00:37.526
+The students scan it with their phones,
+
+00:00:37.546 --> 00:00:40.286
+and they show up here, one by one.
+
+00:00:40.306 --> 00:00:43.226
+After five minutes, the code is dead.
+
+00:00:43.606 --> 00:00:44.586
+The head of the department
+
+00:00:44.606 --> 00:00:46.146
+sees it all together.
+
+00:00:46.166 --> 00:00:48.226
+Every section, every teacher,
+
+00:00:48.246 --> 00:00:51.766
+and who has fallen below seventy-five percent.
+
+00:00:52.146 --> 00:00:53.886
+Now, how is it built?
+
+00:00:53.906 --> 00:00:57.246
+The staff use a website made with Next.js.
+
+00:00:57.266 --> 00:00:59.726
+The students get an app made with Flutter.
+
+00:00:59.746 --> 00:01:03.046
+And both talk to the same Firebase database.
+
+00:01:03.066 --> 00:01:05.206
+Each class hour is one record.
+
+00:01:05.226 --> 00:01:06.806
+Its name is the section,
+
+00:01:06.826 --> 00:01:09.366
+the subject, the date and the hour.
+
+00:01:09.386 --> 00:01:10.966
+So if somebody saves twice,
+
+00:01:10.986 --> 00:01:12.846
+you don't get two records.
+
+00:01:12.866 --> 00:01:14.206
+And the QR code isn't just
+
+00:01:14.226 --> 00:01:15.646
+a timer on the screen.
+
+00:01:15.666 --> 00:01:17.726
+The database checks the time too,
+
+00:01:17.746 --> 00:01:20.686
+and a student can only add themselves.
+
+00:01:20.706 --> 00:01:23.086
+It started with attendance for one class.
+
+00:01:23.106 --> 00:01:25.206
+By now there's marks, leave,
+
+00:01:25.226 --> 00:01:27.916
+exams and placements in it as well.

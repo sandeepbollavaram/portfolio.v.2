@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.870
+This is SocialWorld.
+
+00:00:02.890 --> 00:00:04.950
+Every profile is a building,
+
+00:00:04.970 --> 00:00:07.650
+and you can come in as a guest.
+
+00:00:08.130 --> 00:00:11.070
+I'm in a small plane, flying between them.
+
+00:00:11.090 --> 00:00:14.050
+The accounts are samples I made up.
+
+00:00:14.530 --> 00:00:16.910
+More followers, taller building.
+
+00:00:16.930 --> 00:00:18.470
+But ten times the followers
+
+00:00:18.490 --> 00:00:20.310
+only adds one step.
+
+00:00:20.330 --> 00:00:23.970
+So one huge account doesn't bury the rest.
+
+00:00:24.450 --> 00:00:25.790
+I can search for a name,
+
+00:00:25.810 --> 00:00:27.997
+and the camera goes there.
+
+00:00:28.017 --> 00:00:30.157
+A click opens the profile.
+
+00:00:30.177 --> 00:00:32.077
+The number is only an estimate,
+
+00:00:32.097 --> 00:00:33.877
+because the app doesn't get the real one
+
+00:00:33.897 --> 00:00:35.937
+from Facebook yet.
+
+00:00:36.417 --> 00:00:37.517
+There's a car too,
+
+00:00:37.537 --> 00:00:40.057
+if I'd rather stay on the ground.
+
+00:00:40.737 --> 00:00:42.117
+When someone new joins,
+
+00:00:42.137 --> 00:00:43.517
+the server goes outwards
+
+00:00:43.537 --> 00:00:46.397
+in rings and takes the first free spot.
+
+00:00:46.417 --> 00:00:49.257
+Every third row stays a road.
+
+00:00:49.737 --> 00:00:52.557
+The city is React and Three.js.
+
+00:00:52.577 --> 00:00:54.957
+Behind it there's a small Node server,
+
+00:00:54.977 --> 00:00:57.817
+and the users are in Supabase.
+
+00:00:58.297 --> 00:01:01.507
+And once a building stands, it stays there.

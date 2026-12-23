@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:03.750
+Getting a rocket up into the air is one thing.
+
+00:00:03.770 --> 00:00:05.190
+Getting it back down,
+
+00:00:05.210 --> 00:00:08.450
+standing on its legs, is another.
+
+00:00:08.470 --> 00:00:11.090
+Orbit-X is a rocket simulator I built,
+
+00:00:11.110 --> 00:00:13.410
+and this is its mission control.
+
+00:00:13.430 --> 00:00:15.710
+Let me play one complete flight.
+
+00:00:16.390 --> 00:00:17.790
+Lift off.
+
+00:00:19.720 --> 00:00:22.460
+The engines push it up, then they switch off,
+
+00:00:22.480 --> 00:00:23.540
+and it keeps climbing
+
+00:00:23.560 --> 00:00:25.940
+to sixteen hundred metres.
+
+00:00:25.960 --> 00:00:27.940
+And now it falls.
+
+00:00:27.960 --> 00:00:29.380
+Fifteen seconds later,
+
+00:00:29.400 --> 00:00:30.380
+it's doing a hundred
+
+00:00:30.400 --> 00:00:32.640
+and thirty metres a second.
+
+00:00:32.660 --> 00:00:34.080
+Here's the tricky part.
+
+00:00:34.100 --> 00:00:35.520
+If you brake too early,
+
+00:00:35.540 --> 00:00:37.120
+you burn too much fuel.
+
+00:00:37.140 --> 00:00:39.880
+If you brake too late, you hit the ground.
+
+00:00:39.900 --> 00:00:40.960
+So on the way down,
+
+00:00:40.980 --> 00:00:43.560
+the computer keeps asking one thing.
+
+00:00:43.580 --> 00:00:45.960
+How much room do I need to stop?
+
+00:00:45.980 --> 00:00:49.160
+It knows the speed, the weight and the thrust.
+
+00:00:49.180 --> 00:00:51.160
+And when the ground gets that close,
+
+00:00:51.180 --> 00:00:53.720
+it lights all five engines.
+
+00:00:53.740 --> 00:00:55.080
+A few seconds later,
+
+00:00:55.100 --> 00:00:56.560
+most of the speed is gone,
+
+00:00:56.580 --> 00:00:58.820
+and a single engine carries on.
+
+00:00:59.300 --> 00:01:00.720
+And who does what?
+
+00:01:00.740 --> 00:01:02.560
+The physics runs in Python,
+
+00:01:02.580 --> 00:01:05.200
+fifty steps for every second of flight.
+
+00:01:05.220 --> 00:01:07.880
+The website only draws what comes out.
+
+00:01:07.900 --> 00:01:09.400
+The rocket itself just gets
+
+00:01:09.420 --> 00:01:11.240
+noisy sensor readings.
+
+00:01:11.260 --> 00:01:12.840
+A Kalman filter works out
+
+00:01:12.860 --> 00:01:14.480
+where it most likely is,
+
+00:01:14.500 --> 00:01:15.840
+the guidance decides,
+
+00:01:15.860 --> 00:01:17.000
+and the control turns
+
+00:01:17.020 --> 00:01:18.900
+the engines and the fins.
+
+00:01:19.886 --> 00:01:21.866
+Okay, last few metres.
+
+00:01:21.886 --> 00:01:23.306
+The legs are out, it's down
+
+00:01:23.326 --> 00:01:25.506
+to half a metre a second...
+
+00:01:25.526 --> 00:01:26.966
+and it's standing.
+
+00:01:27.846 --> 00:01:29.426
+It doesn't always work.
+
+00:01:29.446 --> 00:01:31.666
+I flew the whole mission ten times,
+
+00:01:31.686 --> 00:01:34.706
+with different wind, weight and sensor noise.
+
+00:01:34.726 --> 00:01:36.986
+Six landed, four didn't.
+
+00:01:37.006 --> 00:01:38.466
+There's no real rocket here,
+
+00:01:38.486 --> 00:01:39.946
+it's all simulation.
+
+00:01:39.966 --> 00:01:42.466
+But what you just saw was calculated,
+
+00:01:42.486 --> 00:01:44.136
+not animated.

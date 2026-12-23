@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:01.990
+This is Gubern.
+
+00:00:02.010 --> 00:00:04.550
+It's one program that runs my server,
+
+00:00:04.570 --> 00:00:06.590
+and there's an AI agent inside
+
+00:00:06.610 --> 00:00:10.530
+that can't touch anything until I say yes.
+
+00:00:10.550 --> 00:00:12.650
+Let me show you with a little tea shop.
+
+00:00:12.670 --> 00:00:13.850
+It's a sample site,
+
+00:00:13.870 --> 00:00:16.450
+and Gubern sits in front of it.
+
+00:00:16.470 --> 00:00:19.650
+HTTPS, health checks, rate limits,
+
+00:00:19.670 --> 00:00:23.170
+all of that comes from one config file.
+
+00:00:23.190 --> 00:00:25.050
+Now say a price is wrong.
+
+00:00:25.070 --> 00:00:28.170
+Green tea should be one fifty, not one sixty.
+
+00:00:28.190 --> 00:00:30.350
+So I just ask.
+
+00:00:32.430 --> 00:00:34.850
+The AI model is running on my own laptop,
+
+00:00:34.870 --> 00:00:37.270
+so give it a few seconds.
+
+00:00:42.457 --> 00:00:43.037
+There.
+
+00:00:43.057 --> 00:00:44.037
+It found the file,
+
+00:00:44.057 --> 00:00:46.157
+and it wants to change one line.
+
+00:00:46.177 --> 00:00:47.757
+But nothing has happened yet.
+
+00:00:47.777 --> 00:00:50.617
+The site still says one sixty.
+
+00:00:51.297 --> 00:00:53.857
+I read it, and I approve it.
+
+00:00:54.937 --> 00:00:57.537
+And now it's one fifty.
+
+00:00:57.917 --> 00:01:00.217
+So, how does it work inside?
+
+00:01:00.237 --> 00:01:02.537
+Every visitor comes in through the edge.
+
+00:01:02.557 --> 00:01:03.777
+That's the proxy,
+
+00:01:03.797 --> 00:01:06.037
+and it sends them on to my apps.
+
+00:01:07.297 --> 00:01:08.997
+The agent lives next to it,
+
+00:01:09.017 --> 00:01:10.477
+in the same program.
+
+00:01:10.497 --> 00:01:13.357
+It can ask to edit a file or run a command,
+
+00:01:13.377 --> 00:01:16.745
+but every request stops at a gate.
+
+00:01:16.765 --> 00:01:18.745
+I open that gate from the dashboard,
+
+00:01:18.765 --> 00:01:21.145
+from Telegram, or from the Android app.
+
+00:01:21.165 --> 00:01:23.485
+Only then does it run.
+
+00:01:23.505 --> 00:01:26.005
+And everything goes into an audit log.
+
+00:01:26.025 --> 00:01:28.565
+Every line is chained to the one before it,
+
+00:01:28.585 --> 00:01:32.145
+so if somebody changes history, it shows.
+
+00:01:33.225 --> 00:01:35.765
+It's open source, it's one Go binary,
+
+00:01:35.785 --> 00:01:37.325
+and I'm still building it.
+
+00:01:37.345 --> 00:01:40.235
+So go try it, and tell me what breaks.

@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.630
+This is my weapon detector.
+
+00:00:02.650 --> 00:00:03.830
+It watches a camera,
+
+00:00:03.850 --> 00:00:06.210
+and warns you when it sees a weapon.
+
+00:00:06.695 --> 00:00:09.475
+The pictures come from an open dataset.
+
+00:00:09.495 --> 00:00:11.855
+Nobody here is holding a knife.
+
+00:00:12.235 --> 00:00:13.975
+One hit isn't enough.
+
+00:00:13.995 --> 00:00:17.095
+It wants the same weapon three times in a row.
+
+00:00:17.115 --> 00:00:18.835
+And there it is.
+
+00:00:19.315 --> 00:00:21.375
+Now a lot happens at once.
+
+00:00:21.395 --> 00:00:23.335
+It beeps, saves a photo,
+
+00:00:23.355 --> 00:00:25.995
+and records ten seconds of video.
+
+00:00:26.015 --> 00:00:27.235
+It sends an email,
+
+00:00:27.255 --> 00:00:30.395
+an SMS and a Telegram message too.
+
+00:00:30.415 --> 00:00:33.015
+Here, a test program catches them.
+
+00:00:33.495 --> 00:00:35.635
+This is the page you'd leave open.
+
+00:00:35.655 --> 00:00:38.975
+The camera, and under it every alert.
+
+00:00:39.555 --> 00:00:41.215
+Two models do the looking.
+
+00:00:41.235 --> 00:00:44.095
+A small YOLO on the laptop finds people.
+
+00:00:44.115 --> 00:00:46.495
+The weapon model sits in the cloud.
+
+00:00:46.515 --> 00:00:48.335
+For this video, a bigger YOLO
+
+00:00:48.355 --> 00:00:50.455
+on my laptop does its job.
+
+00:00:50.475 --> 00:00:52.215
+Three hits start the alarm,
+
+00:00:52.235 --> 00:00:54.915
+and SQLite keeps it for the page.
+
+00:00:55.395 --> 00:00:57.055
+It still misses some.
+
+00:00:57.075 --> 00:00:59.055
+Same knife, no box.
+
+00:00:59.075 --> 00:01:00.975
+So it's a second pair of eyes,
+
+00:01:00.995 --> 00:01:02.685
+not the only one.

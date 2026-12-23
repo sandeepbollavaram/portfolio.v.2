@@ -1,6 +1,6 @@
 // Draws Cloud Courier on a canvas and keeps it running. The rules of the flight are in courier.ts.
 import images from '@/data/images.json'
-import { FOOT, height, letters, retry, route, SEA, start, step, STEP, type Flight, type Point } from './courier'
+import { FOOT, HEAD, height, letters, retry, route, SEA, start, step, STEP, TOP, type Flight, type Point } from './courier'
 import { clamp, ease, mix, WIDE } from './screen'
 
 /** Flying: ready, fly, paused, landed, low, high. Turn by turn: choose, glide, home, under, past, and moving in between. */
@@ -95,7 +95,9 @@ const short = {
 // the dotted line of the design, in parts of its box: three curves
 const curves = [0, 170, 120, 190, 170, 0, 350, 0, 550, 0, 650, 0, 730, 80, 800, 150, 850, 270, 980, 280]
 
-export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement; dusk: HTMLElement; bar: () => HTMLElement | null; tell: (news: News) => void }) {
+type Parts = { canvas: HTMLCanvasElement; dusk: HTMLElement; head: HTMLElement; bar: () => HTMLElement | null; tell: (news: News) => void }
+
+export function courier({ canvas, dusk, head, bar, tell }: Parts) {
   const pen = canvas.getContext('2d')!
   const still = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -106,6 +108,11 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
   let wide = true
   let level = 0 // where the clouds at the bottom begin, in pixels
   let k = 1 // pixels in one unit
+  // On a phone the words need the lower part of the screen. While he flies there are none, so the flight gets all of it.
+  let words = { level, k }
+  let sky = words
+  let open = 0 // 0: room for the words, 1: the whole screen
+  let roof = 0 // units of sky above the game, on a tall screen
   let own = short.wide
   let v = 1 // pixels in one pixel of the design
 
@@ -113,6 +120,7 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
   const art: Partial<Record<PicName, HTMLImageElement>> = {}
   let set = false // the pictures are here, so he can fly
   let sea: HTMLCanvasElement[] = [] // by day and in the evening
+  let painted = 0 // how fine the sea was painted
   const warm: Partial<Record<PicName, HTMLCanvasElement>> = {}
   let rain: HTMLCanvasElement | undefined
   let shown = 0
@@ -215,7 +223,19 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
   const rad = (degrees: number) => (degrees * Math.PI) / 180
   const pose = (spot: Spot) => ({ ...spots()[spot], turn: rad(spots()[spot].turn) })
 
+  const aim = () => {
+    level = mix(words.level, sky.level, open)
+    k = mix(words.k, sky.k, open)
+  }
+
+  const halt = () => {
+    if (stage !== 'fly' || flight.state !== 'air') return
+    hold = false
+    news({ stage: 'paused' })
+  }
+
   const measure = () => {
+    const before = W
     W = canvas.clientWidth
     H = canvas.clientHeight
     sharp = Math.min(2, window.devicePixelRatio || 1)
@@ -224,19 +244,36 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
     wide = matchMedia(WIDE).matches
     own = wide ? short.wide : short.phone
     v = Math.min(Math.min(W, wide ? 1920 : 560) / own.w, H / own.h)
-    level = H * (own.sea / own.h)
-    k = Math.min(level / SEA, W / 680)
+    const shore = H * (own.sea / own.h)
+    words = { level: shore, k: Math.min(shore / SEA, W / 680) }
+    sky = words
+    if (!wide || H <= 520) {
+      // between the top row and some clouds, with the flight in the middle
+      const top = head.offsetHeight
+      const tall = SEA - TOP + HEAD
+      const room = H - top - (W > H ? 50 : 36)
+      const near = Math.min(room / tall, W / 680)
+      sky = { level: top + tall * near + (room - tall * near) * 0.45, k: near }
+    }
+    roof = clamp(sky.level / sky.k - SEA, 0, 260)
+    // the hints stand below the landing strip
+    canvas.parentElement!.style.setProperty('--strip', `${Math.round(sky.level - 62 * sky.k)}px`)
+    aim()
     track = beads(along, 90, wide ? 15 : 10)
     if (calm() && stage !== 'moving') guy = pose(stage as Spot)
     paintSea()
     lead = goal()
     camera = flight.x - lead
+    // somebody who turns the phone during a flight needs a moment
+    if (Math.abs(W - before) > before / 5) halt()
     if (!frame) draw()
   }
 
   /** The sea of clouds is put together once for this size. It can repeat forever without a seam. */
   const paintSea = () => {
-    if (!set) return
+    const fine = Math.min(1.6, Math.max(words.k, sky.k) * sharp)
+    if (!set || fine === painted) return
+    painted = fine
     const clouds: [PicName, number, number, number][] = [
       ['cloud-tall', 380, 6, 600],
       ['cloud-puff', 1240, 26, 560],
@@ -248,7 +285,7 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
       ['cloud-long', 1050, 168, 1180],
       ['cloud-long', 1960, 180, 1000],
     ]
-    const day = stamp(TILE, 460, Math.min(1.6, k * sharp), (p) => {
+    const day = stamp(TILE, 460, fine, (p) => {
       for (const [name, x, y, w] of clouds) {
         const picture = art[name]
         if (!picture) continue
@@ -427,14 +464,15 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
   /** Rising or sinking air between two wind calls */
   const breeze = (from: number, to: number, up: boolean, left: number, right: number) => {
     const cell = 50
-    const span = SEA + 240
+    const high = 130 + roof
+    const span = SEA + 110 + high
     for (let j = Math.ceil(Math.max(from, left - 40) / cell); j * cell < Math.min(to, right); j++) {
       const a = dice(j)
       const b = dice(j + 9973)
       const x = j * cell + a * 36
       const run = clock * mix(130, 250, a) * (up ? -1 : 1) + b * span
-      const y = (((run % span) + span) % span) - 130
-      const alpha = (j % 3 === 1 ? 0.6 : 0.85) * mix(0.45, 1, b) * clamp((x - from) / 150) * clamp((to - x) / 150) * clamp((y + 130) / 150) * clamp((SEA + 70 - y) / 220)
+      const y = (((run % span) + span) % span) - high
+      const alpha = (j % 3 === 1 ? 0.6 : 0.85) * mix(0.45, 1, b) * clamp((x - from) / 150) * clamp((to - x) / 150) * clamp((y + high) / 150) * clamp((SEA + 70 - y) / 220)
       if (alpha < 0.03) continue
       pen.globalAlpha = alpha * shown
       pen.drawImage(lines[up ? 'up' : 'down'][j % 3 === 1 ? 1 : 0]!, x, y, mix(2.2, 4.2, b), mix(70, 160, a))
@@ -449,6 +487,10 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
       ['cloud-tall', 1150, 30, 470],
       ['cloud-puff', 1980, 236, 250],
       ['cloud-thin', 2420, 110, 330],
+      // only a tall screen reaches up here
+      ['cloud-thin', 480, -122, 300],
+      ['cloud-wide', 1560, -158, 340],
+      ['cloud-round', 2330, -120, 210],
     ]
     pen.globalAlpha = 0.86 * shown
     const period = 2900
@@ -589,7 +631,7 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
   const drawShort = () => {
     pen.save()
     // from units to pixels of the design
-    pen.setTransform(v * sharp, 0, 0, v * sharp, ((W - own.w * v) / 2) * sharp, (level - own.sea * v) * sharp)
+    pen.setTransform(v * sharp, 0, 0, v * sharp, ((W - own.w * v) / 2) * sharp, (words.level - own.sea * v) * sharp)
     image('cloud-tall', own.hill.x, own.hill.y, own.hill.w)
     const near = Math.round(part * (track.length - 1))
     dotted(track, wide ? 2.4 : 1.7, (_, i) => i < near)
@@ -679,7 +721,10 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
       }
     }
 
-    // the camera
+    // the camera: closer or further away, and then along with him
+    const whole = stage === 'fly' || stage === 'paused' ? 1 : 0
+    open += (whole - open) * (still.matches || Math.abs(whole - open) < 0.002 ? 1 : 1 - Math.exp(-5 * time))
+    aim()
     const wideness = W / k
     lead += (goal() - lead) * (1 - Math.exp(-2.2 * time))
     const end = flight.route.strip.x + flight.route.strip.w
@@ -726,7 +771,7 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
     rest = 0
     pitch = 0
     // lets the test script fly along
-    ;(canvas as HTMLCanvasElement & { flight?: Flight }).flight = flight
+    Object.assign(canvas, { flight, view: () => ({ level, k, camera }) })
   }
 
   const go = (then: Spot, path: (t: number) => Point, turns: [number, number], parts: [number, number], time: number) => {
@@ -814,11 +859,7 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
       news({ stage: 'fly', letters: letters(flight), hint: 'lift' })
       wake()
     },
-    pause() {
-      if (stage !== 'fly' || flight.state !== 'air') return
-      hold = false
-      news({ stage: 'paused' })
-    },
+    pause: halt,
     go() {
       if (stage !== 'paused') return
       news({ stage: 'fly' })
@@ -832,6 +873,8 @@ export function courier({ canvas, dusk, bar, tell }: { canvas: HTMLCanvasElement
       wake()
     },
     calm() {
+      open = 0
+      aim()
       passed = []
       part = 0
       guy = pose('choose')

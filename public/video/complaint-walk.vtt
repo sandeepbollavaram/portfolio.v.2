@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.710
+So this is Resolve.
+
+00:00:02.730 --> 00:00:04.230
+It's a complaint platform I'm
+
+00:00:04.250 --> 00:00:05.510
+building with a small team,
+
+00:00:05.530 --> 00:00:07.350
+for a housing finance company.
+
+00:00:07.370 --> 00:00:09.470
+The data in here is made up.
+
+00:00:09.490 --> 00:00:10.910
+Here's the problem.
+
+00:00:10.930 --> 00:00:13.150
+When somebody complains about a loan,
+
+00:00:13.170 --> 00:00:15.230
+the answer has to be right,
+
+00:00:15.250 --> 00:00:17.970
+and you have to be able to show why.
+
+00:00:17.990 --> 00:00:20.050
+A customer starts on this page.
+
+00:00:20.070 --> 00:00:21.530
+There are seven languages,
+
+00:00:21.550 --> 00:00:24.170
+and you can type, or just speak.
+
+00:00:24.190 --> 00:00:27.870
+Let's say my EMI got debited twice.
+
+00:00:28.950 --> 00:00:29.650
+Okay.
+
+00:00:29.670 --> 00:00:31.250
+Now the staff side.
+
+00:00:31.270 --> 00:00:33.330
+I'll register the same complaint here,
+
+00:00:33.350 --> 00:00:35.550
+and let it run the analysis.
+
+00:00:36.630 --> 00:00:38.690
+Right away, it sorts the complaint,
+
+00:00:38.710 --> 00:00:41.830
+sets the urgency, and starts the clock.
+
+00:00:41.850 --> 00:00:43.670
+And this is my favourite part.
+
+00:00:43.690 --> 00:00:46.710
+It found one policy, but the match is weak.
+
+00:00:46.730 --> 00:00:47.990
+So it doesn't guess.
+
+00:00:48.010 --> 00:00:50.670
+It tells me what to ask the customer.
+
+00:00:50.690 --> 00:00:52.590
+The AI can only suggest.
+
+00:00:52.610 --> 00:00:54.710
+A person has to approve.
+
+00:00:54.730 --> 00:00:56.830
+And everything it did is written down,
+
+00:00:56.850 --> 00:00:58.210
+in the audit log.
+
+00:00:58.590 --> 00:01:00.410
+Let me sketch how it works.
+
+00:01:00.430 --> 00:01:01.850
+The website and the voice
+
+00:01:01.870 --> 00:01:04.410
+line both end up in one API,
+
+00:01:04.430 --> 00:01:05.910
+written in Python.
+
+00:01:07.470 --> 00:01:09.850
+Every complaint takes the same path.
+
+00:01:09.870 --> 00:01:11.130
+It gets sorted.
+
+00:01:11.150 --> 00:01:12.610
+Then we look for proof,
+
+00:01:12.630 --> 00:01:14.830
+in the company's own policies.
+
+00:01:14.850 --> 00:01:16.890
+After that, there's a gate.
+
+00:01:17.474 --> 00:01:18.934
+If the proof is strong,
+
+00:01:18.954 --> 00:01:20.694
+the AI writes a suggestion,
+
+00:01:20.714 --> 00:01:22.254
+and a person decides.
+
+00:01:22.274 --> 00:01:25.394
+If it's weak, we ask the customer for more.
+
+00:01:25.414 --> 00:01:27.314
+And every step gets saved,
+
+00:01:27.334 --> 00:01:30.194
+so we can always go back and check.
+
+00:01:30.214 --> 00:01:31.394
+It's still a prototype,
+
+00:01:31.414 --> 00:01:32.994
+but that's the whole idea.
+
+00:01:33.014 --> 00:01:35.344
+No proof, no answer.

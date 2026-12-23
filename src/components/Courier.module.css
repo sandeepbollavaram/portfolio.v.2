@@ -1,10 +1,11 @@
 /* One screen: the sky is CSS, everything that moves is drawn on the canvas, the words are normal text on top.
    --v is one pixel of the design, but smaller in a low window, so that everything fits. */
 .game {
-  --v: min(var(--u), 100svh / 844);
+  --v: min(var(--u), 100dvh / 844);
   position: relative;
   isolation: isolate;
-  height: 100svh;
+  /* the part of the screen that can be seen now, with or without the bar of the browser */
+  height: 100dvh;
   min-height: 320px;
   overflow: hidden;
   background: linear-gradient(#8ec8ef, #d5eaf8 60%, #f3f8fb);
@@ -38,6 +39,8 @@
 .head {
   position: absolute;
   inset: 0 0 auto;
+  /* as high as with the score, also when it is not there: the flight begins below it */
+  min-height: calc(16 * var(--v) + 108px);
   padding: calc(16 * var(--v)) max(var(--edge), env(safe-area-inset-right)) 0 max(var(--edge), env(safe-area-inset-left));
   pointer-events: none;
 }
@@ -66,7 +69,7 @@
 }
 
 .name {
-  font-size: calc(24 * var(--v));
+  font-size: max(18px, calc(24 * var(--v)));
   line-height: 1.2;
 }
 
@@ -74,6 +77,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-top: 12px;
 }
 
 .score p {
@@ -152,13 +156,29 @@
   display: none;
 }
 
+/* the flight fills the screen: a hint stands just below the landing strip, the words of a break at the very bottom */
+@keyframes hint {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
 .say[data-hint] {
+  top: calc(var(--strip) + clamp(6px, 1.7dvh, 14px));
+  bottom: auto;
+  min-height: 0;
+  animation-name: hint;
   pointer-events: none;
+}
+
+.game[data-stage='paused'] .say {
+  min-height: 0;
 }
 
 .say h2 {
   margin-left: -0.02em;
-  font-size: calc(36 * var(--v));
+  font-size: max(24px, calc(36 * var(--v)));
   line-height: 1.12;
 }
 
@@ -228,18 +248,23 @@
 
 @media (min-width: 900px), (min-width: 700px) and (orientation: landscape) {
   .game {
-    --v: min(var(--u), 100svh / 900);
+    --v: min(var(--u), 100dvh / 900);
   }
 
   .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    min-height: 0;
     padding-top: calc(32 * var(--v));
   }
 
   .back {
     font-size: max(17px, calc(21 * var(--v)));
+  }
+
+  .score {
+    margin-top: 0;
   }
 
   .name {
@@ -248,6 +273,17 @@
 
   .say {
     bottom: max(calc(30 * var(--v)), env(safe-area-inset-bottom));
+    min-height: calc(254 * var(--v));
+  }
+
+  .say[data-hint] {
+    top: auto;
+    bottom: max(calc(30 * var(--v)), env(safe-area-inset-bottom));
+    min-height: calc(254 * var(--v));
+    animation-name: say;
+  }
+
+  .game[data-stage='paused'] .say {
     min-height: calc(254 * var(--v));
   }
 
@@ -289,9 +325,27 @@
   }
 }
 
-/* a phone on its side: the short hints move down, away from the strip */
-@media (max-height: 520px) and (min-width: 700px) {
+/* a phone on its side: the top row is one line, and a flight fills the screen as well */
+@media (max-height: 520px) and (orientation: landscape) {
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 0;
+  }
+
+  .score {
+    margin-top: 0;
+  }
+
   .say[data-hint] {
+    top: calc(var(--strip) + clamp(4px, 1.7dvh, 14px));
+    bottom: auto;
+    min-height: 0;
+    animation-name: hint;
+  }
+
+  .game[data-stage='paused'] .say {
     min-height: 0;
   }
 }

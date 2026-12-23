@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.310
+This is my robot car.
+
+00:00:02.330 --> 00:00:05.230
+The blue disc on top is a LiDAR.
+
+00:00:05.250 --> 00:00:06.910
+It spins a laser and measures
+
+00:00:06.930 --> 00:00:08.910
+how far away everything is,
+
+00:00:08.930 --> 00:00:10.410
+all the way round.
+
+00:00:10.790 --> 00:00:14.050
+For this video it drives in a simulated room.
+
+00:00:14.070 --> 00:00:16.830
+The control program is the real one.
+
+00:00:17.810 --> 00:00:19.790
+This is the page on my phone.
+
+00:00:19.810 --> 00:00:22.270
+Every dot is something the laser hit.
+
+00:00:22.290 --> 00:00:25.050
+Red is close, green is far.
+
+00:00:25.555 --> 00:00:27.655
+I hold the arrow, and it drives.
+
+00:00:27.675 --> 00:00:29.775
+I let go, and it stops.
+
+00:00:29.795 --> 00:00:31.215
+And if the Wi-Fi drops,
+
+00:00:31.235 --> 00:00:33.835
+it stops by itself after a second.
+
+00:00:34.615 --> 00:00:37.675
+Now I press Auto, and it drives alone.
+
+00:00:37.695 --> 00:00:40.075
+At 25 centimetres it stops,
+
+00:00:40.095 --> 00:00:41.595
+compares left and right,
+
+00:00:41.615 --> 00:00:44.135
+and turns to the side with more space.
+
+00:00:45.315 --> 00:00:48.175
+This is the whole decision, in Python.
+
+00:00:48.195 --> 00:00:50.395
+Front, left and right.
+
+00:00:50.875 --> 00:00:52.855
+The laser is plugged into a laptop,
+
+00:00:52.875 --> 00:00:54.855
+and Python decides there.
+
+00:00:54.875 --> 00:00:57.735
+An ESP32 switches the motors.
+
+00:00:57.755 --> 00:01:00.435
+The phone only sends commands.
+
+00:01:00.815 --> 00:01:03.035
+There's a second build, with a Raspberry Pi
+
+00:01:03.055 --> 00:01:04.515
+and an Arduino on board,
+
+00:01:04.535 --> 00:01:06.235
+so it needs no laptop.
+
+00:01:06.255 --> 00:01:09.095
+That one can also follow a line on the floor.
+
+00:01:09.575 --> 00:01:12.275
+What it can't do yet is remember the room.
+
+00:01:12.295 --> 00:01:15.665
+So next, I want it to build a real map.

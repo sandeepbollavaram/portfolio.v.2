@@ -4,10 +4,11 @@
 
 export const SEA = 720 // the tops of the clouds at the bottom
 export const FOOT = 112 // from the middle down to the belly of the plane
+export const HEAD = 143 // from the middle up to the raised hand
+export const TOP = 165 // he never flies higher than this
 export const STEP = 1 / 120 // seconds: the game moves in steps of this size, so it is the same on every screen
 export const SPEED = 330
 
-const TOP = 165
 const RISE = 285
 const SINK = 235
 const BREEZE = 95 // how much the moving air adds

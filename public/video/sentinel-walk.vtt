@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:03.990
+In the cloud, one wrong setting is enough.
+
+00:00:04.010 --> 00:00:05.750
+Leave a database port open,
+
+00:00:05.770 --> 00:00:08.510
+and anyone on the internet can knock on it.
+
+00:00:08.530 --> 00:00:11.070
+SentinelMesh is a small watchman I built
+
+00:00:11.090 --> 00:00:12.590
+for Oracle Cloud.
+
+00:00:12.610 --> 00:00:14.030
+It looks at your resources,
+
+00:00:14.050 --> 00:00:15.910
+and tells you what's wrong.
+
+00:00:15.930 --> 00:00:17.990
+What you see here is sample data.
+
+00:00:18.010 --> 00:00:20.390
+It isn't connected to a real account yet.
+
+00:00:20.410 --> 00:00:23.450
+Twelve resources, eight problems.
+
+00:00:23.470 --> 00:00:25.210
+Two of them are critical.
+
+00:00:25.230 --> 00:00:26.090
+Here's one.
+
+00:00:26.110 --> 00:00:27.650
+The database port is open
+
+00:00:27.670 --> 00:00:29.510
+to the whole internet.
+
+00:00:29.530 --> 00:00:31.190
+It says which rule caught it,
+
+00:00:31.210 --> 00:00:32.630
+and what to do about it.
+
+00:00:32.650 --> 00:00:34.390
+So you don't just get a red light.
+
+00:00:34.410 --> 00:00:36.290
+You get a next step.
+
+00:00:36.670 --> 00:00:37.850
+How does it decide?
+
+00:00:37.870 --> 00:00:39.050
+There's no guessing.
+
+00:00:39.070 --> 00:00:41.010
+A collector reads the resources,
+
+00:00:41.030 --> 00:00:44.190
+and eight small rules check them one by one.
+
+00:00:44.610 --> 00:00:46.030
+Take the database rule.
+
+00:00:46.050 --> 00:00:47.390
+Is traffic let in?
+
+00:00:47.410 --> 00:00:48.510
+From anywhere?
+
+00:00:48.530 --> 00:00:52.030
+On port 1521, where Oracle databases listen?
+
+00:00:52.050 --> 00:00:54.950
+Three times yes, so it's critical.
+
+00:00:54.970 --> 00:00:56.750
+The findings go through an API
+
+00:00:56.770 --> 00:00:57.830
+to the dashboard.
+
+00:00:57.850 --> 00:01:00.630
+And every scan is saved in a small database,
+
+00:01:00.650 --> 00:01:02.050
+with an audit log.
+
+00:01:02.858 --> 00:01:05.238
+Let me run a scan and look at that log.
+
+00:01:05.258 --> 00:01:08.658
+Twelve resources, eight alerts, saved.
+
+00:01:10.338 --> 00:01:13.038
+For now, it only gives you a warning.
+
+00:01:13.058 --> 00:01:14.518
+It never changes anything
+
+00:01:14.538 --> 00:01:16.858
+in your cloud by itself.
+
+00:01:16.878 --> 00:01:18.858
+It starts with one Docker command,
+
+00:01:18.878 --> 00:01:21.298
+and the files for Kubernetes are there too.
+
+00:01:21.318 --> 00:01:23.288
+The code is on GitHub.

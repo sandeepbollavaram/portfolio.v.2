@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:03.030
+Okay, so this is the website I built
+
+00:00:03.050 --> 00:00:06.390
+for our Entrepreneurship Cell at SCSVMV.
+
+00:00:06.410 --> 00:00:07.750
+I'm the president there,
+
+00:00:07.770 --> 00:00:10.850
+and we needed one place for everything we do.
+
+00:00:10.870 --> 00:00:13.190
+That's our campus, from the air.
+
+00:00:13.210 --> 00:00:15.990
+Scroll down, and you see what just happened.
+
+00:00:16.010 --> 00:00:18.390
+This one's Yukti, our pitching event.
+
+00:00:18.410 --> 00:00:20.510
+Fifteen teams took part.
+
+00:00:20.530 --> 00:00:22.170
+Let me open the results.
+
+00:00:25.301 --> 00:00:27.441
+MedVision AI won, with a tool
+
+00:00:27.461 --> 00:00:29.941
+that tracks blood loss during surgery.
+
+00:00:29.961 --> 00:00:32.341
+Second and third place are right below it.
+
+00:00:32.361 --> 00:00:34.401
+And then you meet the jury.
+
+00:00:35.979 --> 00:00:37.679
+The whole thing ran online,
+
+00:00:37.699 --> 00:00:39.859
+so these are screenshots from the day.
+
+00:00:40.686 --> 00:00:42.266
+Next, the blog.
+
+00:00:42.286 --> 00:00:44.966
+Students write here, together with our team.
+
+00:00:46.192 --> 00:00:48.332
+You can filter by topic, search,
+
+00:00:48.352 --> 00:00:50.192
+or save something for later.
+
+00:00:50.212 --> 00:00:51.432
+And if you study here,
+
+00:00:51.452 --> 00:00:53.612
+you can send in a piece of your own.
+
+00:00:53.632 --> 00:00:55.612
+I built it with Next.js,
+
+00:00:55.632 --> 00:00:57.772
+and Supabase handles the sign-ups.
+
+00:00:57.792 --> 00:01:00.282
+It's live, so go have a look.

@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.150
+This is the Kailasanatha
+
+00:00:02.170 --> 00:00:03.950
+Temple in Kanchipuram,
+
+00:00:03.970 --> 00:00:06.590
+the way it looks in my Quest 3 headset.
+
+00:00:06.610 --> 00:00:07.830
+The real one is about
+
+00:00:07.850 --> 00:00:10.450
+thirteen hundred years old.
+
+00:00:10.470 --> 00:00:12.010
+I can walk with the stick,
+
+00:00:12.030 --> 00:00:14.950
+or point at the floor and jump there.
+
+00:00:15.430 --> 00:00:17.890
+When I move, the edges go dark.
+
+00:00:17.910 --> 00:00:20.590
+That helps against motion sickness.
+
+00:00:21.070 --> 00:00:22.250
+For the size I used
+
+00:00:22.270 --> 00:00:24.810
+a survey drawing from 1909.
+
+00:00:24.830 --> 00:00:29.430
+On its ruler, a hundred feet are 507 pixels.
+
+00:00:30.510 --> 00:00:33.830
+So the long wall is about 48 metres.
+
+00:00:34.510 --> 00:00:35.770
+A Python script builds
+
+00:00:35.790 --> 00:00:37.770
+the whole temple in Blender.
+
+00:00:37.790 --> 00:00:39.130
+First the outer wall,
+
+00:00:39.150 --> 00:00:42.230
+then the small shrines, then the tower.
+
+00:00:43.110 --> 00:00:45.090
+If I put the model on top of the drawing,
+
+00:00:45.110 --> 00:00:47.230
+the main walls fit.
+
+00:00:47.710 --> 00:00:49.050
+The carvings are photos
+
+00:00:49.070 --> 00:00:50.810
+from Wikimedia Commons.
+
+00:00:50.830 --> 00:00:53.830
+Not all of them hang where they really belong.
+
+00:00:54.310 --> 00:00:55.930
+The drawing gives the numbers,
+
+00:00:55.950 --> 00:00:57.370
+Blender makes the shape,
+
+00:00:57.390 --> 00:00:58.730
+and Unity turns it into
+
+00:00:58.750 --> 00:01:01.110
+something I can walk through.
+
+00:01:01.490 --> 00:01:04.190
+It's a college project, and it isn't finished.
+
+00:01:04.210 --> 00:01:06.230
+The walls still look too plain,
+
+00:01:06.250 --> 00:01:09.220
+so next I want to scan the real ones.

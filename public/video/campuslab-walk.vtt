@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.070
+Campus Lab keeps track
+
+00:00:02.090 --> 00:00:04.470
+of what a college lab lends out.
+
+00:00:04.490 --> 00:00:05.750
+All the names and numbers
+
+00:00:05.770 --> 00:00:07.890
+here are sample data.
+
+00:00:08.764 --> 00:00:10.904
+Crimping tools, for example.
+
+00:00:10.924 --> 00:00:13.044
+Ten of ten are on the shelf.
+
+00:00:13.553 --> 00:00:16.653
+I lend three of them to a student, for a week.
+
+00:00:16.673 --> 00:00:18.633
+And ten becomes seven.
+
+00:00:19.455 --> 00:00:21.355
+Now somebody wants twenty.
+
+00:00:21.375 --> 00:00:22.615
+It says no.
+
+00:00:23.395 --> 00:00:25.935
+But that no doesn't come from the page.
+
+00:00:25.955 --> 00:00:28.575
+The page only writes down the loan.
+
+00:00:28.595 --> 00:00:31.375
+In the database, a trigger locks the row,
+
+00:00:31.395 --> 00:00:33.855
+checks the stock and counts it down.
+
+00:00:33.875 --> 00:00:37.035
+So two people can't both get the last one.
+
+00:00:37.515 --> 00:00:39.735
+It also says no when I skip the page
+
+00:00:39.755 --> 00:00:41.795
+and write the SQL myself.
+
+00:00:44.318 --> 00:00:45.658
+When the tools come back,
+
+00:00:45.678 --> 00:00:49.118
+the stock goes up again, exactly once.
+
+00:00:49.898 --> 00:00:53.158
+Every report shows its SQL next to the result.
+
+00:00:53.178 --> 00:00:55.538
+This one is about what's overdue.
+
+00:00:56.118 --> 00:00:58.498
+It's a team project for our database course,
+
+00:00:58.518 --> 00:01:00.578
+with Flask and MySQL.
+
+00:01:00.598 --> 00:01:02.448
+There's no login yet.

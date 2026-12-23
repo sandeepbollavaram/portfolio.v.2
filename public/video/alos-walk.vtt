@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:04.310
+This is ALOS, an assistant I built.
+
+00:00:04.330 --> 00:00:06.950
+The AI model behind it runs right here,
+
+00:00:06.970 --> 00:00:08.850
+on my laptop.
+
+00:00:08.870 --> 00:00:11.170
+So an answer takes a few seconds.
+
+00:00:11.190 --> 00:00:13.170
+There's no big server behind it,
+
+00:00:13.190 --> 00:00:14.950
+just this machine.
+
+00:00:15.530 --> 00:00:17.870
+A reminder doesn't even need the model.
+
+00:00:17.890 --> 00:00:20.570
+It knows the words, and saves it.
+
+00:00:21.250 --> 00:00:23.350
+It can switch real things too.
+
+00:00:23.370 --> 00:00:26.150
+It talks to a small board with four relays,
+
+00:00:26.170 --> 00:00:30.390
+for a light, a fan, an AC and a heater.
+
+00:00:30.410 --> 00:00:32.230
+The board isn't plugged in right now,
+
+00:00:32.250 --> 00:00:35.030
+so a little test program plays its part.
+
+00:00:35.050 --> 00:00:37.830
+I type, turn on the light relay.
+
+00:00:37.850 --> 00:00:38.870
+And there it is.
+
+00:00:38.890 --> 00:00:41.330
+Relay one, on.
+
+00:00:41.910 --> 00:00:43.810
+How does it know what I want?
+
+00:00:43.830 --> 00:00:46.130
+Every sentence gets a label first.
+
+00:00:46.150 --> 00:00:48.250
+If the words are clear, that's quick.
+
+00:00:48.270 --> 00:00:51.070
+If they're not, the model decides.
+
+00:00:52.102 --> 00:00:54.442
+Then one of eight helpers does the job,
+
+00:00:54.462 --> 00:00:55.602
+and what it should remember
+
+00:00:55.622 --> 00:00:57.042
+goes into one file,
+
+00:00:57.062 --> 00:00:58.889
+on this laptop.
+
+00:00:59.269 --> 00:01:01.596
+It can listen and talk back too.
+
+00:01:01.616 --> 00:01:04.666
+And nothing you just saw needs the internet.

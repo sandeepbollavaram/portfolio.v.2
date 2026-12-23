@@ -56,6 +56,28 @@
   font-size: max(14px, calc(14 * var(--u)));
 }
 
+.caption details {
+  margin-top: 6px;
+  font-size: max(14px, calc(14 * var(--u)));
+}
+
+.caption summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.caption li {
+  margin-top: 6px;
+}
+
+.caption li a:not(:first-of-type) {
+  display: inline-block;
+  min-width: 24px;
+  margin-left: 6px;
+  line-height: 24px;
+  text-align: center;
+}
+
 .caption a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -125,6 +147,7 @@
 }
 
 .how :global(.cloud),
+.film :global(.cloud),
 .prints :global(.cloud) {
   z-index: 0;
 }
@@ -179,6 +202,12 @@
   margin: calc(30 * var(--u)) calc(16 * var(--u)) 0;
   font-size: max(18px, calc(20 * var(--u)));
   text-wrap: pretty;
+}
+
+/* ---------- the walkthrough ---------- */
+.film {
+  position: relative;
+  padding-top: calc(54 * var(--u));
 }
 
 /* ---------- two prints ---------- */
@@ -277,7 +306,8 @@
     font-size: max(15px, calc(20 * var(--u)));
   }
 
-  .caption small {
+  .caption small,
+  .caption details {
     font-size: max(14px, calc(17 * var(--u)));
   }
 
@@ -349,6 +379,10 @@
 
   .how[data-side='right'] .text {
     left: calc(64 * var(--u));
+  }
+
+  .film {
+    padding-top: calc(130 * var(--u));
   }
 
   .prints > :global(.stage) {

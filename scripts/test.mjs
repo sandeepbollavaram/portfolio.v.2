@@ -42,9 +42,10 @@ const until = async (test, ms = 5000) => {
 
 let browser
 const open = async (size, options = {}) => {
-  browser ??= await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu'] })
+  // one browser for everything, also when several pages are opened at the same time
+  browser ??= chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu'] })
   const phone = size.width < 700
-  const context = await browser.newContext({ viewport: size, isMobile: phone, hasTouch: phone, ...options })
+  const context = await (await browser).newContext({ viewport: size, isMobile: phone, hasTouch: phone, ...options })
   const page = await context.newPage()
   page.on('pageerror', (e) => check(false, `${page.url()}: ${e.message}`))
   page.on('console', (m) => {
@@ -100,10 +101,33 @@ const share = async (jobs, many, start, work) => {
   )
 }
 
+/** how long a video is, read from its file */
+const seconds = (file) => {
+  const start = readFileSync(file).subarray(0, 4096)
+  const at = start.indexOf('mvhd') + 4
+  // version 1 has longer numbers
+  const [scale, length] = start[at] ? [start.readUInt32BE(at + 20), Number(start.readBigUInt64BE(at + 24))] : [start.readUInt32BE(at + 12), start.readUInt32BE(at + 16)]
+  return length / scale
+}
+
 // ---------- the parts ----------
 const parts = {
-  /** The game can always be won, and also be lost. */
+  /** The game can always be won, and also be lost. The videos are as long as the pages say, with captions to the end. */
   async rules() {
+    for (const { slug, video, walk } of projects) {
+      const file = (end) => join(root, 'public', 'video', `${slug}${end}`)
+      for (const [end, says] of [['', video], ['-walk', walk.seconds]]) {
+        const real = seconds(file(`${end}.mp4`))
+        check(Math.abs(real - says) < 0.4, `${slug}${end}.mp4 is ${real.toFixed(1)} seconds long, the page says ${says}`)
+        const words = readFileSync(file(`${end}.vtt`), 'utf8')
+        const ends = [...words.matchAll(/--> (?:(\d+):)?(\d\d):(\d\d\.\d{3})/g)].map(([, h = 0, m, s]) => h * 3600 + m * 60 + Number(s))
+        check(words.startsWith('WEBVTT') && ends.length > 3 && ends.at(-1) <= real + 0.3 && ends.at(-1) > real - 6, `${slug}${end}.vtt: ${ends.length} captions, the last one ends at ${ends.at(-1)} of ${real.toFixed(1)} seconds`)
+      }
+      // what moves by itself has to be over within five seconds
+      const [from, long] = walk.peek
+      check(long <= 5 && from + long < walk.seconds && Math.abs(seconds(file('-peek.mp4')) - long) < 0.2, `${slug}-peek.mp4 is ${seconds(file('-peek.mp4')).toFixed(1)} seconds long, not ${long}`)
+    }
+
     const { height, letters, retry, route, start, step } = await import('../src/lib/courier.ts')
     const fly = (seed, pilot) => {
       const f = start(route(seed))
@@ -168,7 +192,7 @@ const parts = {
       check(!/(?:\+91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b/.test(text.replace(/<path[^>]*>|"d":"[^"]*"/g, '')), `${path} seems to hold a phone number`)
       check(!/localhost|127\.0\.0\.1|(?<![a-z\d])[a-z]:[\\/]+[a-z]/i.test(text), `${path} mentions a private address`)
     }
-    for (const p of projects) for (const end of ['mp4', 'vtt']) files.set(`/video/${p.slug}.${end}`, `/work/${p.slug}`)
+    for (const p of projects) for (const end of ['.mp4', '.vtt', '-walk.mp4', '-walk.vtt', '-peek.mp4']) files.set(`/video/${p.slug}${end}`, `/work/${p.slug}`)
     for (const file of ['/robots.txt', '/favicon.ico', '/icon.svg', '/apple-icon.png']) files.set(file, 'the browser')
     await Promise.all(
       Array.from({ length: 8 }, async (_, i) => {
@@ -475,26 +499,69 @@ const parts = {
     }
   },
 
-  /** The video window, and visitors without movement or without JavaScript. */
+  /** Both videos of a project, and visitors without movement or without JavaScript. */
   async video() {
     const focus = (page) => page.evaluate(() => (document.activeElement?.getAttribute('aria-label') || document.activeElement?.textContent || '').trim())
-    const video = async () => {
-      const page = await open(WIDE)
+    /** counts which videos a page has asked for */
+    const listen = (page) => {
+      const asked = new Set()
+      page.on('request', (r) => r.url().includes('/video/') && asked.add(r.url().split('/').pop()))
+      return asked
+    }
+    const both = async (size) => {
+      const page = await open(size)
+      const asked = listen(page)
+      const at = `at ${size.width}`
+      const film = (key) => page.evaluate((key) => document.querySelector('dialog[open] video')?.[key], key)
+      const plays = (file, from = 0.5) => until(async () => (await film('currentTime')) > from && (await film('src')).endsWith(file), 12000)
+      const words = () => until(() => page.evaluate(() => [...document.querySelectorAll('dialog[open] p')].some((p) => p.textContent.trim().length > 8 && getComputedStyle(p).visibility === 'visible')), 9000)
+      const chosen = () => page.locator('dialog[open] [role="group"] [aria-pressed="true"]').textContent()
       await page.goto(`${site}/work/kairo`, { waitUntil: 'load' })
       const button = page.getByRole('button', { name: 'Watch video' })
-      check((await page.locator('video').count()) === 0, 'the video loads before anybody asked for it')
+      const print = page.getByRole('button', { name: 'Play the full walkthrough' })
+      check(!asked.size, `${at}: a video loads before anybody asked for it: ${[...asked]}`)
+
+      // the short one
       await button.click()
-      const time = () => page.evaluate(() => document.querySelector('video')?.currentTime ?? -1)
-      check(await until(async () => (await time()) > 0.5, 12000), 'the video does not play')
-      const was = await time()
+      check(await plays('/kairo.mp4'), `${at}: the short video does not play`)
+      const was = await film('currentTime')
       await page.keyboard.press('ArrowRight')
-      check(await until(async () => (await time()) > was + 4), 'the arrow keys do not move the video')
-      check(await until(() => page.evaluate(() => [...document.querySelectorAll('dialog[open] p')].some((p) => p.textContent.trim().length > 8 && getComputedStyle(p).visibility === 'visible')), 9000), 'no captions')
+      check(await until(async () => (await film('currentTime')) > was + 4), `${at}: the arrow keys do not move the video`)
+      check(await words(), `${at}: the short video has no captions`)
       await page.keyboard.press('k')
-      check(await until(() => page.evaluate(() => document.querySelector('video').paused)), 'the key K does not pause the video')
+      check(await until(() => film('paused')), `${at}: the key K does not pause the video`)
       await page.keyboard.press('Escape')
-      check(await until(async () => (await page.locator('video').count()) === 0), 'Escape does not close the video')
-      check((await focus(page)).startsWith('Watch video'), 'the keyboard is lost after the video')
+      check(await until(async () => (await page.locator('dialog video').count()) === 0), `${at}: Escape does not close the video`)
+      check((await focus(page)).startsWith('Watch video'), `${at}: the keyboard is lost after the video`)
+
+      // the walkthrough slides up, moves for a few seconds without sound, and is still again
+      const peek = (key) => page.evaluate((key) => document.querySelector('figure video')[key], key)
+      check(!asked.has('kairo-peek.mp4') && !asked.has('kairo-walk.mp4'), `${at}: the walkthrough loads before it is in view`)
+      await print.scrollIntoViewIfNeeded()
+      await print.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      check(await until(async () => (await peek('currentTime')) > 0.4 && (await peek('muted'))), `${at}: the big print does not move`)
+      check(await until(() => peek('ended'), 9000), `${at}: the big print does not stop moving`)
+      check(!asked.has('kairo-walk.mp4'), `${at}: the walkthrough loads before anybody asked for it`)
+      await print.click()
+      check(await plays('/kairo-walk.mp4'), `${at}: the walkthrough does not play`)
+      check(await words(), `${at}: the walkthrough has no captions`)
+      check((await chosen()).startsWith('Walkthrough'), `${at}: the window does not show which video it is`)
+
+      // to the short one and back: what was chosen for the captions and the sound stays
+      await page.keyboard.press('c')
+      await page.keyboard.press('m')
+      await page.getByRole('button', { name: /^Short/ }).click()
+      check(await plays('/kairo.mp4'), `${at}: the short video does not play after the walkthrough`)
+      check((await film('muted')) && (await page.getByRole('button', { name: 'Captions off' }).count()) === 1, `${at}: captions and sound are on again in the other video`)
+      await page.evaluate(() => {
+        const v = document.querySelector('dialog[open] video')
+        v.currentTime = v.duration - 0.3
+      })
+      await page.getByRole('button', { name: 'Now the full walkthrough' }).click()
+      check(await plays('/kairo-walk.mp4', 0.1), `${at}: the short video does not lead to the walkthrough`)
+      check((await focus(page)).startsWith('Walkthrough'), `${at}: the keyboard is lost at the end of the short video`)
+      await page.keyboard.press('Escape')
+      check(await until(async () => (await focus(page)).startsWith('Play the full walkthrough')), `${at}: the keyboard is lost after the walkthrough`)
       await page.context().close()
     }
     /** everything can be read without movement, and without JavaScript */
@@ -514,10 +581,18 @@ const parts = {
         )
         check(!dark.length, `${path} ${name}: cannot be read: ${dark[0]}`)
       }
-      if (name === 'without movement') check((await page.evaluate(() => document.documentElement.dataset.motion)) === undefined, 'movement is on although the visitor does not want it')
+      if (name === 'without movement') {
+        check((await page.evaluate(() => document.documentElement.dataset.motion)) === undefined, 'movement is on although the visitor does not want it')
+        const asked = listen(page)
+        await page.goto(`${site}/work/vayu`, { waitUntil: 'load' })
+        const print = page.getByRole('button', { name: 'Play the full walkthrough' })
+        await print.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+        await wait(900)
+        check(!asked.size, 'the big print moves although the visitor does not want it')
+      }
       await page.context().close()
     }
-    await video()
+    await Promise.all([both(WIDE), both(PHONE)])
     await quiet('without movement', { reducedMotion: 'reduce' })
     await quiet('without JavaScript', { javaScriptEnabled: false })
   },
@@ -575,6 +650,72 @@ const parts = {
     await page.context().close()
   },
 
+  /** The game on phones: it fills the screen, he flies in the middle of it, and nothing covers him. */
+  async phone() {
+    // the last number is the bar of the browser, which can slide away and leave a taller screen
+    const sizes = [[390, 844, 0], [360, 640, 0], [360, 560, 0], [412, 915, 56], [844, 390, 0], [667, 375, 0]]
+    await share(sizes, 3, () => open(PHONE, { isMobile: true, hasTouch: true }), async (page, [width, height, bar]) => {
+      const at = `the game at ${width} x ${height}`
+      await page.setViewportSize({ width, height })
+      await page.goto(`${site}/play`, { waitUntil: 'load' })
+      const tools = await page.context().newCDPSession(page)
+      await tools.send('Emulation.setSmallViewportHeightDifferenceOverride', { difference: bar })
+      await page.waitForFunction(() => document.querySelector('canvas')?.view)
+      await page.getByRole('button', { name: 'Fly', exact: true }).click()
+      const seen = await page.evaluate(async () => {
+        const canvas = document.querySelector('canvas')
+        const game = canvas.parentElement
+        const press = (down) => (down ? canvas : window).dispatchEvent(new PointerEvent(down ? 'pointerdown' : 'pointerup', { bubbles: true, pointerId: 7, button: 0 }))
+        const height = ({ calls }, x) => {
+          const i = Math.max(0, Math.min(calls.length - 2, Math.floor((x - calls[0].x) / 900)))
+          const t = Math.max(0, Math.min(1, (x - calls[i].x) / 900))
+          return calls[i].y + ((calls[i + 1].y - calls[i].y) * (1 - Math.cos(Math.PI * t))) / 2
+        }
+        const signs = () => [...document.querySelectorAll('header a, header p, header button, nav button, nav summary')].filter((el) => el.checkVisibility()).map((el) => [el.textContent.trim() || el.ariaLabel, el.getBoundingClientRect()])
+        const hidden = new Set()
+        const heights = []
+        let down = false
+        // over the first hill, down into the valley and up again
+        while (canvas.flight.x < 2900 && canvas.flight.state === 'air' && heights.length < 2000) {
+          await new Promise(requestAnimationFrame)
+          const f = canvas.flight
+          const { level, k, camera } = canvas.view()
+          const x = (f.x - camera) * k
+          const y = level + (f.y - 720) * k
+          const want = f.y + f.v * 0.16 > height(f.route, f.x + 60)
+          if (want !== down) press((down = want))
+          if (f.x < 700) continue
+          heights.push(y / innerHeight)
+          for (const [name, r] of signs()) if (x + 60 * k > r.left && x - 90 * k < r.right && y - 143 * k < r.bottom - 1 && y + 112 * k > r.top) hidden.add(name)
+        }
+        press(false)
+        const box = game.getBoundingClientRect()
+        const state = canvas.flight.state
+        // on to the last hill, where the second hint appears
+        const { calls } = canvas.flight.route
+        Object.assign(canvas.flight, { x: calls.at(-1).x + 100, y: calls.at(-1).y, v: 0, call: calls.length - 1 })
+        const words = () => document.querySelector('[data-hint]:not([hidden])')
+        for (const end = performance.now() + 3000; !words() && performance.now() < end; ) await new Promise(requestAnimationFrame)
+        await new Promise((r) => setTimeout(r, 550))
+        const hint = words()?.getBoundingClientRect()
+        const { level, k } = canvas.view()
+        return { box: [box.top, box.width, box.height], window: [0, innerWidth, innerHeight], middle: heights.reduce((a, b) => a + b, 0) / heights.length, frames: heights.length, hidden: [...hidden], state, strip: level - 64 * k, hint: hint && [hint.top, hint.bottom], tall: innerHeight }
+      })
+      check(seen.state === 'air' && seen.frames > 60, `${at}: the test flight ended early (${seen.state}, ${seen.frames} pictures)`)
+      check(String(seen.box) === String(seen.window), `${at} does not fill the screen: ${seen.box} in ${seen.window}`)
+      check(seen.middle > 0.42 && seen.middle < 0.6, `${at}: he flies at ${(seen.middle * 100).toFixed(0)}% of the height, not in the middle`)
+      check(!seen.hidden.length, `${at}: he disappears behind ${seen.hidden.join(', ')}`)
+      check(seen.hint && seen.hint[0] >= seen.strip && seen.hint[1] <= seen.tall, `${at}: the hint is not between the landing strip and the end of the screen (${seen.hint} at ${seen.strip})`)
+      // turning the phone gives the player a break
+      if (width === 390) {
+        await page.setViewportSize({ width: height, height: width })
+        check(await until(async () => (await page.locator('h2').textContent()) === 'Paused'), 'turning the phone does not pause the game')
+        const box = await page.locator('section[data-stage]').boundingBox()
+        check(box.width === height && box.height === width, `the turned game does not fill the screen: ${box.width} x ${box.height}`)
+      }
+    })
+  },
+
   /** Contrast, names, roles and order for people who use a screen reader or the keyboard. */
   async access() {
     const axe = readFileSync(createRequire(me).resolve('axe-core/axe.min.js'), 'utf8')
@@ -586,11 +727,12 @@ const parts = {
       for (const text of found) check(false, `${where}: ${text}`)
       checks++
     }
-    const jobs = [WIDE, PHONE].flatMap((size) => [...kinds, '/work/complaint', '/work/vibrance'].map((path) => ({ size, path })))
+    const jobs = [WIDE, PHONE].flatMap((size) => [...kinds, '/work/complaint', '/work/vibrance', '/work/vr', '/work/lamphall'].map((path) => ({ size, path })))
     await share(jobs, 2, () => open(WIDE, { reducedMotion: 'reduce' }), async (page, { size, path }) => {
       await page.setViewportSize(size)
       await page.goto(site + path, { waitUntil: 'load' })
       await page.evaluate(axe)
+      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)))
       await wait(500)
       await look(page, `${path} at ${size.width}`)
       if (path === '/' && size === PHONE) {
@@ -602,6 +744,12 @@ const parts = {
         await page.getByRole('button', { name: 'Watch video' }).click()
         await wait(900)
         await look(page, `the video window at ${size.width}`)
+        await page.evaluate(() => {
+          const v = document.querySelector('dialog[open] video')
+          v.currentTime = v.duration - 0.3
+        })
+        await page.getByRole('button', { name: 'Now the full walkthrough' }).waitFor()
+        await look(page, `the end of the short video at ${size.width}`)
       }
     })
   },
@@ -617,7 +765,7 @@ if (process.env.PART) {
   } catch (error) {
     problems.push(`stopped: ${error.stack}`)
   }
-  await browser?.close()
+  await (await browser)?.close()
   const list = [...new Set(problems)]
   console.log(`${list.length ? '✗' : '✓'} ${process.env.PART}: ${checks} checks, ${list.length} problems, ${((Date.now() - time) / 1000).toFixed(0)} s`)
   for (const text of list.slice(0, 40)) console.log(`   ${text}`)
@@ -634,7 +782,7 @@ if (!process.env.SITE) {
   await until(() => fetch(site).then((r) => r.ok, () => false), 20000)
 }
 const names = wanted.filter((n) => n in parts)
-const queue = names.length ? names : ['game', 'pages', 'fall', 'sizes', 'sound', 'use', 'video', 'access', 'links', 'rules']
+const queue = names.length ? names : ['game', 'pages', 'fall', 'phone', 'sizes', 'sound', 'use', 'video', 'access', 'links', 'rules']
 let failed = 0
 await Promise.all(
   Array.from({ length: 3 }, async () => {

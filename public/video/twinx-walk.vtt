@@ -1,0 +1,166 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:03.150
+A motor in a factory gets too hot,
+
+00:00:03.170 --> 00:00:04.630
+in the middle of the night.
+
+00:00:04.650 --> 00:00:06.130
+Who notices?
+
+00:00:06.150 --> 00:00:08.850
+For that you build a digital twin,
+
+00:00:08.870 --> 00:00:12.290
+a live copy of every machine on a computer.
+
+00:00:12.310 --> 00:00:14.850
+This was our IoT project at university,
+
+00:00:14.870 --> 00:00:16.050
+three of us.
+
+00:00:16.070 --> 00:00:17.650
+And we don't have a factory,
+
+00:00:17.670 --> 00:00:20.050
+so we simulated one.
+
+00:00:20.070 --> 00:00:22.970
+Ten machines, three hundred sensors.
+
+00:00:22.990 --> 00:00:24.930
+I'll block the cooling of this motor,
+
+00:00:24.950 --> 00:00:28.190
+and let the time run fifty times faster.
+
+00:00:28.870 --> 00:00:31.490
+It gets warmer and warmer...
+
+00:00:31.510 --> 00:00:33.250
+and now the system is sure,
+
+00:00:33.270 --> 00:00:34.770
+that's overheating.
+
+00:00:34.790 --> 00:00:36.530
+So it slows the motor down,
+
+00:00:36.550 --> 00:00:40.030
+all by itself, and checks if that helps.
+
+00:00:41.710 --> 00:00:44.450
+A bit later it isn't that sure anymore.
+
+00:00:44.470 --> 00:00:46.450
+Then it doesn't touch the machine.
+
+00:00:46.470 --> 00:00:49.750
+It waits until a person says yes.
+
+00:00:50.630 --> 00:00:52.130
+Now a nasty one.
+
+00:00:52.150 --> 00:00:54.090
+What if a sensor lies?
+
+00:00:54.110 --> 00:00:55.770
+I'll let one report a temperature
+
+00:00:55.790 --> 00:00:56.930
+that keeps climbing,
+
+00:00:56.950 --> 00:00:59.070
+while the motor is fine.
+
+00:00:59.450 --> 00:01:01.630
+But there are more sensors on that motor.
+
+00:01:01.650 --> 00:01:03.230
+The others don't agree,
+
+00:01:03.250 --> 00:01:05.110
+so this one gets ignored.
+
+00:01:05.130 --> 00:01:07.470
+And nothing stops.
+
+00:01:07.490 --> 00:01:08.790
+How it's built.
+
+00:01:08.810 --> 00:01:10.110
+The sensors send small
+
+00:01:10.130 --> 00:01:11.590
+messages through a broker
+
+00:01:11.610 --> 00:01:13.470
+to one Python service.
+
+00:01:13.490 --> 00:01:14.830
+That's where the twin lives,
+
+00:01:14.850 --> 00:01:16.830
+with the checks and the AI.
+
+00:01:16.850 --> 00:01:18.630
+Everything goes into a database,
+
+00:01:18.650 --> 00:01:21.610
+and the website shows it live.
+
+00:01:21.630 --> 00:01:23.650
+And if that connection breaks?
+
+00:01:23.670 --> 00:01:25.010
+Every gateway has a few
+
+00:01:25.030 --> 00:01:26.690
+simple rules of its own.
+
+00:01:26.710 --> 00:01:28.370
+Too hot, slow down.
+
+00:01:28.390 --> 00:01:30.830
+Way too hot, stop.
+
+00:01:30.850 --> 00:01:32.150
+We measured that.
+
+00:01:32.170 --> 00:01:34.830
+Connection gone, motor overheating.
+
+00:01:34.850 --> 00:01:36.270
+Without those rules it broke
+
+00:01:36.290 --> 00:01:37.910
+five times out of five.
+
+00:01:37.930 --> 00:01:40.563
+With them, not once.
+
+00:01:40.583 --> 00:01:41.896
+And in our tests,
+
+00:01:41.916 --> 00:01:43.336
+plain statistics noticed
+
+00:01:43.356 --> 00:01:44.696
+problems better than one
+
+00:01:44.716 --> 00:01:47.456
+of the AI models we trained.
+
+00:01:47.476 --> 00:01:49.176
+None of this ran on a real machine,
+
+00:01:49.196 --> 00:01:50.869
+it's only a simulation.
+
+00:01:50.889 --> 00:01:52.336
+But the code is on GitHub,
+
+00:01:52.356 --> 00:01:54.686
+if you want to break a factory too.

@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.950
+AI coding agents are fast.
+
+00:00:02.970 --> 00:00:04.550
+But when the chat ends,
+
+00:00:04.570 --> 00:00:06.030
+they forget everything,
+
+00:00:06.050 --> 00:00:08.650
+and the next one starts from zero.
+
+00:00:08.670 --> 00:00:10.810
+Kairo is the notebook they share.
+
+00:00:10.830 --> 00:00:12.450
+It sits next to the agent,
+
+00:00:12.470 --> 00:00:15.730
+on my own laptop, and it remembers.
+
+00:00:15.750 --> 00:00:17.570
+Here's a small sample shop.
+
+00:00:17.590 --> 00:00:20.290
+An agent worked on it, and stopped halfway.
+
+00:00:20.310 --> 00:00:22.110
+Let's see what Kairo kept.
+
+00:00:22.604 --> 00:00:25.224
+The task was safe payment retries,
+
+00:00:25.244 --> 00:00:26.904
+so nobody pays twice.
+
+00:00:26.924 --> 00:00:28.824
+It changed two files.
+
+00:00:28.844 --> 00:00:31.184
+And one test still fails.
+
+00:00:31.204 --> 00:00:33.744
+This is the first thing the next agent reads.
+
+00:00:33.764 --> 00:00:35.664
+About seven hundred characters,
+
+00:00:35.684 --> 00:00:36.504
+instead of going through
+
+00:00:36.524 --> 00:00:38.824
+the whole project again.
+
+00:00:38.844 --> 00:00:41.144
+I can also see the project as a map.
+
+00:00:41.164 --> 00:00:43.144
+The red ring is the payment code.
+
+00:00:43.164 --> 00:00:44.724
+That's the risky part.
+
+00:00:45.392 --> 00:00:47.212
+So, how does it work?
+
+00:00:47.232 --> 00:00:49.772
+The agent talks to Kairo over MCP,
+
+00:00:49.792 --> 00:00:52.432
+which is a common way to give an agent tools.
+
+00:00:52.452 --> 00:00:54.832
+Every decision, every changed file
+
+00:00:54.852 --> 00:00:58.032
+and every error becomes one line in a log.
+
+00:00:58.052 --> 00:01:00.772
+Lines are only added, never changed.
+
+00:01:00.792 --> 00:01:02.972
+From that log it makes checkpoints,
+
+00:01:02.992 --> 00:01:05.922
+and from a checkpoint, the short brief.
+
+00:01:05.942 --> 00:01:08.802
+There's no AI inside it, and no network.
+
+00:01:08.822 --> 00:01:12.102
+The same log always gives the same answer.
+
+00:01:12.122 --> 00:01:13.742
+And because it's just files,
+
+00:01:13.762 --> 00:01:15.822
+you can move from Claude to Cursor,
+
+00:01:15.842 --> 00:01:18.722
+and the next one still knows the story.
+
+00:01:19.102 --> 00:01:21.642
+It's open source, and it's on npm.
+
+00:01:21.662 --> 00:01:22.802
+Run kairo init,
+
+00:01:22.822 --> 00:01:25.352
+and your agent stops forgetting.

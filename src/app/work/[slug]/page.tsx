@@ -7,8 +7,11 @@ import { Next } from '@/components/Next'
 import { Pic, type PicName } from '@/components/Pic'
 import { Puffs } from '@/components/Puffs'
 import { Top } from '@/components/Top'
+import type { Videos } from '@/components/VideoWindow'
+import { Walkthrough } from '@/components/Walkthrough'
 import { WatchVideo } from '@/components/WatchVideo'
 import images from '@/data/images.json'
+import { commons, licences, photos } from '@/data/photos'
 import { bySlug, nextOf, projects, type Pose } from '@/data/projects'
 import { keep } from '@/lib/keep'
 import { lead } from '@/lib/lead'
@@ -30,6 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** width divided by height of the pictures of him */
 const shape = (pose: Pose) => images[pose].w / images[pose].h
 
+/** the picture a video shows until it starts */
+const poster = (name: PicName) => {
+  const { id, widths } = images[name]
+  return `/img/${name}-${id}-${widths.find((w) => w >= 1200) ?? widths.at(-1)}.webp`
+}
+
 /** how far he is turned while he falls to the next project */
 const turns = [20, -30, 60, 150]
 
@@ -38,7 +47,12 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound()
   const next = nextOf(p.slug)
   const left = p.side === 'left'
-  const poster = images[`poster-${p.slug}` as PicName]
+  const videos: Videos = {
+    slug: p.slug,
+    name: p.name,
+    short: { seconds: p.video, poster: poster(`poster-${p.slug}` as PicName) },
+    walk: { seconds: p.walk.seconds, poster: poster(`film-${p.slug}` as PicName) },
+  }
   // the type stops growing at 380: a shorter word moves under his feet
   const short = !left && p.size.word[0] >= 380
 
@@ -75,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           )}
           <div className={css.under}>
-            <p className={css.caption}>
+            <div className={css.caption}>
               {keep(p.caption)}
               {p.credit && (
                 <small>
@@ -88,8 +102,31 @@ export default async function ProjectPage({ params }: Props) {
                   </a>
                 </small>
               )}
-            </p>
-            <WatchVideo className={css.watch} slug={p.slug} name={p.name} seconds={p.video} poster={`/img/poster-${p.slug}-${poster.id}-${poster.widths.find((w) => w >= 1200) ?? poster.widths.at(-1)}.webp`} />
+              {photos[p.slug] && (
+                <details>
+                  <summary>Carvings and stone: photos by {photos[p.slug]!.length} people on Wikimedia Commons</summary>
+                  <p>Cropped, recoloured and put on the model. Not every carving is in its real place.</p>
+                  <ul>
+                    {photos[p.slug]!.map(({ by, licence, files }) => (
+                      <li key={by}>
+                        {by},{' '}
+                        <a href={licences[licence]} target="_blank" rel="noreferrer">
+                          {licence}
+                        </a>
+                        :
+                        {files.map((file, i) => (
+                          <a key={file} href={commons(file)} target="_blank" rel="noreferrer">
+                            <span className="sr">photo </span>
+                            {i + 1}
+                          </a>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+            <WatchVideo className={css.watch} videos={videos} />
           </div>
         </div>
       </section>
@@ -109,6 +146,15 @@ export default async function ProjectPage({ params }: Props) {
           <p className={css.text} data-fade>
             {keep(p.how)}
           </p>
+        </div>
+      </section>
+
+      <section className={css.film} aria-labelledby="walkthrough">
+        <div className="stage">
+          <Cloud shape={left ? 'puff' : 'wide'} at={left ? [-170, 420, 620] : [860, 380, 760]} phone={left ? [-110, 190, 270] : [170, 180, 330]} flip={!left} deep={50} slow={3} />
+          <Walkthrough videos={videos} line={p.walk.line} side={p.side}>
+            <Pic name={`film-${p.slug}` as PicName} w={1094} mw={334} />
+          </Walkthrough>
         </div>
       </section>
 

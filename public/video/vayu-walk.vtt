@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.650 --> 00:00:02.070
+An assistant that can use
+
+00:00:02.090 --> 00:00:04.070
+your computer is handy.
+
+00:00:04.090 --> 00:00:05.910
+It's also a bit scary,
+
+00:00:05.930 --> 00:00:08.270
+because what if it does the wrong thing?
+
+00:00:08.290 --> 00:00:10.390
+So I'm building Vayu.
+
+00:00:10.410 --> 00:00:11.670
+It's a Windows app,
+
+00:00:11.690 --> 00:00:13.350
+and nothing in it runs without
+
+00:00:13.370 --> 00:00:15.430
+passing a check first.
+
+00:00:15.450 --> 00:00:16.630
+Let me show you.
+
+00:00:16.650 --> 00:00:19.110
+I type, open calculator.
+
+00:00:19.130 --> 00:00:22.050
+That's harmless, so it just does it.
+
+00:00:22.730 --> 00:00:24.310
+Now something bigger.
+
+00:00:24.330 --> 00:00:26.910
+Open Notepad and write hello.
+
+00:00:26.930 --> 00:00:29.310
+This time it stops and asks me,
+
+00:00:29.330 --> 00:00:30.470
+because typing into another
+
+00:00:30.490 --> 00:00:32.310
+program can go wrong.
+
+00:00:32.330 --> 00:00:35.470
+I say cancel, and nothing happens.
+
+00:00:35.490 --> 00:00:37.070
+And it's all in the log.
+
+00:00:37.090 --> 00:00:39.470
+What I asked for, how risky it was,
+
+00:00:39.490 --> 00:00:41.870
+and what was decided.
+
+00:00:41.890 --> 00:00:43.950
+What if it doesn't understand me?
+
+00:00:43.970 --> 00:00:45.630
+Delete my downloads.
+
+00:00:45.650 --> 00:00:46.670
+It doesn't guess.
+
+00:00:46.690 --> 00:00:48.570
+It just says so.
+
+00:00:49.050 --> 00:00:50.990
+Here's what happens inside.
+
+00:00:51.010 --> 00:00:53.030
+My sentence goes to a planner.
+
+00:00:53.050 --> 00:00:54.750
+That's a set of simple rules,
+
+00:00:54.770 --> 00:00:56.310
+or, if I switch it on,
+
+00:00:56.330 --> 00:00:59.630
+an AI model that runs on this laptop.
+
+00:00:59.650 --> 00:01:01.817
+But the planner only writes a plan.
+
+00:01:01.837 --> 00:01:03.550
+It can't touch anything.
+
+00:01:03.570 --> 00:01:05.470
+And every plan has a risk level,
+
+00:01:05.490 --> 00:01:07.750
+from zero to six.
+
+00:01:07.770 --> 00:01:10.550
+Opening an app is one, so that's fine.
+
+00:01:10.570 --> 00:01:12.870
+From three on, it has to ask me.
+
+00:01:12.890 --> 00:01:16.750
+And six, changing the system, is switched off.
+
+00:01:16.770 --> 00:01:18.910
+Only then does an agent do the job,
+
+00:01:18.930 --> 00:01:19.830
+and the log is written
+
+00:01:19.850 --> 00:01:23.097
+to a database on my own computer.
+
+00:01:23.117 --> 00:01:25.551
+There's an online mode with Gemini too.
+
+00:01:25.571 --> 00:01:27.551
+It's off, and even when it's on,
+
+00:01:27.571 --> 00:01:31.084
+it asks before every single request.
+
+00:01:31.104 --> 00:01:32.977
+Talking to it isn't ready yet,
+
+00:01:32.997 --> 00:01:34.684
+so for now I type.
+
+00:01:34.704 --> 00:01:37.274
+But saying no already works.

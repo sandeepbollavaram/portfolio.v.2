@@ -51,6 +51,7 @@ export function Courier() {
   const area = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const dusk = useRef<HTMLDivElement>(null)
+  const head = useRef<HTMLElement>(null)
   const line = useRef<HTMLSpanElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const game = useRef<ReturnType<typeof courier>>(null)
@@ -74,6 +75,7 @@ export function Courier() {
     const g = courier({
       canvas: canvas.current!,
       dusk: dusk.current!,
+      head: head.current!,
       bar: () => line.current,
       tell: (news) => {
         setNews(news)
@@ -181,7 +183,7 @@ export function Courier() {
       <div ref={dusk} className={css.dusk} />
       <canvas ref={canvas} className={css.sky} aria-hidden="true" />
 
-      <header className={css.head}>
+      <header ref={head} className={css.head}>
         <Link className={css.back} href="/">
           <Icon name="back" /> Back to home
         </Link>

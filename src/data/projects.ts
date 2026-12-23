@@ -48,8 +48,10 @@ export type Project = {
   phones?: { name: string; alt: string }[]
   /** width divided by height of the main picture; 1.6 unless said otherwise */
   ratio?: number
-  /** length of the project video in seconds */
+  /** length of the short video in seconds */
   video: number
+  /** the walkthrough: its length, the seconds that play without sound in the big print (from, how long; never more than five), and what it shows */
+  walk: { seconds: number; peek: [number, number]; line: string }
 }
 
 const gh = (path: string) => `https://github.com/${path}`
@@ -78,6 +80,7 @@ export const projects: Project[] = [
     size: { title: [240, 84], word: [304, 82], next: [150, 60] },
     deep: true,
     video: 23,
+    walk: { seconds: 97.9, peek: [29.6, 4.6], line: 'It opens an app, then stops to ask before it does something riskier.' },
   },
   {
     slug: 'alos',
@@ -100,6 +103,7 @@ export const projects: Project[] = [
     ],
     size: { title: [240, 84], word: [361, 98], next: [150, 60] },
     video: 23,
+    walk: { seconds: 65.2, peek: [35.6, 4.6], line: 'A question, a reminder and a light switch. None of it needs the internet.' },
   },
   {
     slug: 'kairo',
@@ -122,6 +126,7 @@ export const projects: Project[] = [
     ],
     size: { title: [240, 84], word: [207, 56], next: [150, 60] },
     video: 21.5,
+    walk: { seconds: 85.9, peek: [39.7, 4.6], line: 'One agent stops halfway. The next one reads the note and goes on.' },
   },
   {
     slug: 'weapon',
@@ -150,6 +155,7 @@ export const projects: Project[] = [
     ],
     size: { title: [239, 63], word: [380, 112], next: [142, 60] },
     video: 23.5,
+    walk: { seconds: 63.3, peek: [17.3, 4.6], line: 'Three hits in a row, then a photo, a clip and three messages. Dataset pictures.' },
   },
   {
     slug: 'vibrance',
@@ -172,6 +178,7 @@ export const projects: Project[] = [
     ],
     size: { title: [240, 69], word: [270, 73], next: [150, 60] },
     video: 20,
+    walk: { seconds: 62.9, peek: [15.6, 3.6], line: 'One photo edited, then twelve of them squeezed under 300 KB.' },
   },
   {
     slug: 'vr',
@@ -196,6 +203,7 @@ export const projects: Project[] = [
     ],
     size: { title: [177, 47], word: [352, 95], next: [105, 47] },
     video: 22.5,
+    walk: { seconds: 70.3, peek: [8.4, 4.6], line: 'From a survey drawing of 1909 to a temple you can walk through.' },
   },
   {
     slug: 'anything',
@@ -218,6 +226,7 @@ export const projects: Project[] = [
     ],
     size: { title: [240, 65], word: [380, 104], next: [145, 60] },
     video: 22,
+    walk: { seconds: 92.4, peek: [30.3, 4.6], line: 'Getting the sound out of a video, and what it refuses to open.' },
   },
   {
     slug: 'gubern',
@@ -245,6 +254,7 @@ export const projects: Project[] = [
       { name: 'gubern-review', alt: 'A high-risk action to restart a deployment, with a slider to approve it and a Reject button.' },
     ],
     video: 21,
+    walk: { seconds: 100.8, peek: [52.4, 4.6], line: 'An agent wants to change a price in a sample shop. It has to wait for my yes.' },
   },
   {
     slug: 'shukra',
@@ -267,6 +277,7 @@ export const projects: Project[] = [
     ],
     size: { title: [240, 84], word: [307, 83], next: [150, 60] },
     video: 22.5,
+    walk: { seconds: 86.3, peek: [41, 4.6], line: 'I delete a running app, and Shukra builds it again on its own.' },
   },
   {
     slug: 'orbitx',
@@ -289,13 +300,14 @@ export const projects: Project[] = [
     ],
     size: { title: [240, 82], word: [306, 83], next: [150, 60] },
     video: 22,
+    walk: { seconds: 104.7, peek: [56, 3.2], line: 'One complete simulated flight, from lift-off to standing on four legs.' },
   },
   {
     slug: 'agv',
     name: 'AGV',
     title: ['AGV'],
     line: 'A vehicle that drives itself',
-    summary: 'Two vehicles that map a room with LiDAR and drive themselves around it.',
+    summary: 'Two vehicles that scan a room with LiDAR and drive themselves around it.',
     color: '#1b6f80',
     links: [
       { label: 'Raspberry Pi + Mega', href: gh('sandeepbollavaram/agv-raspberry-pi-mega') },
@@ -304,7 +316,7 @@ export const projects: Project[] = [
     caption: 'The laptop and ESP32 build, with its LiDAR on top',
     alt: 'A metal cart on a workbench with a battery, an ESP32 board, a motor driver and a round blue LiDAR on top.',
     word: 'Explore',
-    how: 'One build pairs a Raspberry Pi with an Arduino Mega. The other thinks on a laptop and drives its motors through an ESP32 over Wi-Fi.',
+    how: 'One build pairs a Raspberry Pi with an Arduino Mega. The other thinks on a laptop and switches its motors through an ESP32. A phone steers it over Wi-Fi, or it drives alone.',
     top: 'lidar',
     pose: 'emb',
     side: 'left',
@@ -314,6 +326,7 @@ export const projects: Project[] = [
     ],
     size: { title: [240, 84], word: [296, 80], next: [150, 60] },
     video: 22,
+    walk: { seconds: 76.7, peek: [36.2, 4.6], line: 'The real control program in a simulated room: it stops, looks and turns.' },
   },
   {
     slug: 'sentinel',
@@ -336,6 +349,7 @@ export const projects: Project[] = [
     ],
     size: { title: [171, 45], word: [372, 101], next: [102, 45] },
     video: 22,
+    walk: { seconds: 83.9, peek: [21, 4.6], line: 'Twelve sample resources, eight problems, and how a rule finds them.' },
   },
   {
     slug: 'complaint',
@@ -360,6 +374,7 @@ export const projects: Project[] = [
     ],
     size: { title: [197, 52], word: [230, 62], next: [117, 52] },
     video: 21,
+    walk: { seconds: 95.9, peek: [36.9, 4.6], line: 'A made-up complaint, and the moment the AI would rather ask than guess.' },
   },
   {
     slug: 'socialworld',
@@ -382,6 +397,7 @@ export const projects: Project[] = [
     ],
     size: { title: [195, 51], word: [307, 83], next: [116, 51] },
     video: 20.5,
+    walk: { seconds: 62.1, peek: [10.6, 4.6], line: 'A flight through a sample city, and where a new building goes.' },
   },
   {
     slug: 'ecell',
@@ -407,6 +423,7 @@ export const projects: Project[] = [
     size: { title: [240, 84], word: [380, 112], next: [150, 60] },
     ratio: 5 / 3,
     video: 22,
+    walk: { seconds: 60.9, peek: [18.3, 4.6], line: 'Our pitching event, the results and the student blog.' },
   },
   {
     slug: 'twinx',
@@ -429,6 +446,7 @@ export const projects: Project[] = [
     ],
     size: { title: [236, 62], word: [306, 83], next: [140, 60] },
     video: 21.5,
+    walk: { seconds: 115.3, peek: [108.4, 4.6], line: 'A simulated motor gets too hot, and the twin steps in by itself.' },
   },
   {
     slug: 'campuslab',
@@ -451,6 +469,7 @@ export const projects: Project[] = [
     ],
     size: { title: [188, 50], word: [248, 67], next: [111, 50] },
     video: 21,
+    walk: { seconds: 63, peek: [21, 4.6], line: 'Three tools go out, someone wants twenty, and the database says no. Sample names.' },
   },
   {
     slug: 'erp',
@@ -473,6 +492,7 @@ export const projects: Project[] = [
     ],
     size: { title: [230, 61], word: [283, 77], next: [137, 60] },
     video: 21.5,
+    walk: { seconds: 88.5, peek: [36.5, 3.9], line: 'One class hour, by hand and by QR code, with sample names.' },
   },
   {
     slug: 'pupixel',
@@ -498,6 +518,32 @@ export const projects: Project[] = [
     size: { title: [240, 84], word: [380, 105], next: [150, 60] },
     deep: true,
     video: 18,
+    walk: { seconds: 67.8, peek: [8.2, 4.6], line: 'It fetches, gets tired and goes home, right here on this website.' },
+  },
+  {
+    slug: 'lamphall',
+    name: 'Lamphall',
+    title: ['Lamphall'],
+    line: 'A study room on the internet',
+    summary: 'A quiet place to study with other students. Pick a room, write down your goal, and share one clock with everyone in it.',
+    color: '#5a2f1c',
+    links: [{ label: 'Visit the site', href: 'https://lamphall.com' }],
+    caption: 'The start page at lamphall.com',
+    alt: 'The Lamphall start page: “Study alone, together.” above a crowd of students, drawn in grey.',
+    word: 'Together',
+    wordColor: '#a3441f',
+    how: 'The website is built with Next.js, and every table in its Supabase database checks who is asking. One clock on the server keeps the whole room on the same minute. Live video goes through LiveKit.',
+    top: 'sem',
+    pose: 'type',
+    side: 'right',
+    prints: [
+      { title: 'One clock', line: 'The whole room sees the same minute. Sample room.', alt: 'A focus room with a big clock at 49:49. Below it, three sample students at their desks, each with a goal.' },
+      { title: 'Pick a room', line: 'Quiet, on video or in class. Sample rooms.', alt: 'Four rooms that are open now: a class on page replacement, a video room for physics, and two focus rooms.' },
+    ],
+    size: { title: [240, 69], word: [240, 65], next: [150, 60] },
+    deep: true,
+    video: 21.5,
+    walk: { seconds: 92, peek: [45.5, 4.6], line: 'A sample student picks a room, writes down a goal and gets to work.' },
   },
 ]
 
@@ -513,8 +559,9 @@ const pick = (...slugs: string[]) => slugs.map((s) => bySlug(s)!)
 /** the six large prints on the home page, in order */
 export const featured = pick('vayu', 'vr', 'kairo', 'alos', 'vibrance', 'weapon')
 
-/** the list under them: all the others, so a new project shows up by itself */
-export const more = projects.filter((p) => !featured.includes(p))
+/** the list under them: Lamphall first, then all the others, so a new project shows up by itself */
+const first = pick('lamphall')
+export const more = [...first, ...projects.filter((p) => ![...featured, ...first].includes(p))]
 
 /** the picture that stands for a project in a small print */
 export const cover = (p: Project) => (p.slug === 'vibrance' ? 'vibrance-a' : p.phones ? 'gubern-a' : `${p.slug}-main`)
